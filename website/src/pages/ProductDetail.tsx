@@ -10,25 +10,19 @@ import { useVariants } from '../hooks/useVariants';
 import { useAuthStore } from '../store/authStore';
 import { useCartStore } from '../store/cartStore';
 import { useWishlistStore } from '../store/wishlistStore';
-import { buildOrganizationSchema, getCategorySEO, getProductGenericDescriptor, GSC_PRODUCT_SEO_OVERRIDES, normalizeShopCategoryId } from '../utils/seoData';
+import {
+    buildOrganizationSchema,
+    findLegacyProductBySlugTokens,
+    getCategorySEO,
+    getProductGenericDescriptor,
+    GSC_PRODUCT_SEO_OVERRIDES,
+    LEGACY_PRODUCT_SLUG_ALIASES,
+    normalizeShopCategoryId,
+} from '../utils/seoData';
 import { FormattedProductDescription, getCleanVariantNote, getHeroSummary } from '../utils/formatDescription';
 import { trackEvent } from '../utils/telemetry';
 
 type DetailTab = 'benefits' | 'includes' | 'specs' | 'wholesale' | 'reviews';
-
-const LEGACY_PRODUCT_SLUG_ALIASES: Record<string, string> = {
-    'laminado-cejas': 'laminado',
-    'laminado-de-cejas': 'laminado',
-    'godete-cristal': 'godete-de-cristal',
-    'activador-henna': 'activador-de-henna',
-    'kit-brow-henna': 'brow-henna1',
-    'brow-henna': 'brow-henna1',
-    'kit-lash-lifting': 'lash-lifting',
-    'agua-micelar': 'aguami',
-    'desmaquillante-bifasico': 'desmaquillante',
-    'tratamiento-alargador': 'tratamiento-alargador-para-cejas-y-pestanas',
-    'anillo-10-contenedores': 'anillodiez',
-};
 
 export default function ProductDetail() {
     const { id } = useParams<{ id: string }>();
@@ -45,25 +39,38 @@ export default function ProductDetail() {
     const lastTrackedProductIdRef = useRef<string>('');
     const detailsSectionRef = useRef<HTMLElement | null>(null);
 
-    const resolvedParam = id ? (LEGACY_PRODUCT_SLUG_ALIASES[id.toLowerCase()] || id) : undefined;
+    const normalizedParam = id ? id.trim().replace(/\/+$/, '').toLowerCase() : undefined;
+    const resolvedParam = normalizedParam ? (LEGACY_PRODUCT_SLUG_ALIASES[normalizedParam] || id) : undefined;
 
     // Match parent product directly by id/slug, OR resolve legacy Tiendanube variant slug to its parent
     const matchedLegacyVariant = useMemo(() => {
         if (!resolvedParam) return undefined;
-        const directMatch = products.some(p => p.id === resolvedParam || p.slug === resolvedParam);
+        const directMatch = products.some(
+            p => p.id === resolvedParam || p.slug === resolvedParam || p.slug?.toLowerCase() === normalizedParam
+        );
         if (directMatch) return undefined;
-        return findVariantBySlug(resolvedParam) || (id ? findVariantBySlug(id) : undefined);
-    }, [products, resolvedParam, id, findVariantBySlug]);
+        return (
+            findVariantBySlug(resolvedParam) ||
+            (normalizedParam ? findVariantBySlug(normalizedParam) : undefined) ||
+            (id ? findVariantBySlug(id) : undefined)
+        );
+    }, [products, resolvedParam, normalizedParam, id, findVariantBySlug]);
 
     const product: DisplayProduct | undefined = useMemo(() => {
         if (!resolvedParam) return undefined;
-        const direct = products.find(p => p.id === resolvedParam || p.slug === resolvedParam || p.slug === id);
+        const direct = products.find(
+            p =>
+                p.id === resolvedParam ||
+                p.slug === resolvedParam ||
+                p.slug === id ||
+                (normalizedParam ? p.slug?.toLowerCase() === normalizedParam : false)
+        );
         if (direct) return direct;
         if (matchedLegacyVariant) {
             return products.find(p => p.id === matchedLegacyVariant.productId);
         }
-        return undefined;
-    }, [products, resolvedParam, id, matchedLegacyVariant]);
+        return findLegacyProductBySlugTokens(normalizedParam || resolvedParam, products);
+    }, [products, resolvedParam, normalizedParam, id, matchedLegacyVariant]);
 
     const productVariants = useMemo(() => {
         if (!product) return [];

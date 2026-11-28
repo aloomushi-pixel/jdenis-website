@@ -123,20 +123,40 @@ const PRODUCT_OVERRIDES = {
         description: 'Pigmento profesional para cejas Dark Red (Pelirrojo / Caoba) J. Denis. Alta retención en piel y vello o modificador cálido. Directo de fábrica.',
     },
     'gel-ondulante-blue': {
-        title: 'Gel Ondulante Blue Rizado de Pestañas | J. Denis México',
-        description: 'Gel Ondulante Blue profesional J. Denis para rizado permanente de pestañas. Acción controlada para lashistas. Menudeo y mayoreo directo fábrica.',
+        title: 'Gel Ondulante Blue Rizado Pestañas ($90) | J. Denis',
+        description: 'Gel Ondulante Blue profesional J. Denis ($90 MXN) para rizado permanente de pestañas. Acción controlada para lashistas. Menudeo y mayoreo MX.',
     },
-    'light-brown-pigmento-cejas': {
-        title: 'Pigmento Cejas Light Brown (Castaño Claro) | J. Denis',
-        description: 'Pigmento profesional para cejas Light Brown (Castaño Claro) J. Denis. Efecto sombra natural ideal para fototipos claros y rubios sin oscurecer.',
+    'chocolate-pigmento-para-cejas': {
+        title: 'Pigmento Cejas Keratina Chocolate ($200) | J. Denis',
+        description: 'Kit Pigmento para Cejas con Keratina J. Denis ($200 MXN): tonos Chocolate, Castaño, Brown Gray y Dark Red. Sombra duradera sin virar a rojo.',
     },
-    'adhesivo-transparente-grupo': {
-        title: 'Adhesivo Transparente Pestañas Grupo y Punto | J. Denis',
-        description: 'Adhesivo transparente hipoalergénico para pestañas de grupo o punto J. Denis. Acabado invisible y secado rápido. Venta menudeo y mayoreo México.',
+    'adhesivo-negro-pestanas-en-grupo': {
+        title: 'Adhesivo Pestañas en Grupo Keratina ($60) | J. Denis',
+        description: 'Adhesivo J. Denis con Keratina para pestañas de grupo o punto ($60 MXN). Fijación hipoalergénica y acabado negro natural. Envío a todo México.',
     },
-    'microbrush-10': {
-        title: 'Microbrush Precisión Pestañas y Cejas (10 pz) | J. Denis',
-        description: 'Paquete de 10 aplicadores Microbrush sin pelusa J. Denis para Lash Lifting, extensiones, laminado y retiro de adhesivo. Insumos profesionales MX.',
+    'adhesivo-transparente-pestanas-en-tira-ihi1': {
+        title: 'Adhesivo Pestañas en Tira y Grupo ($40 MXN) | J. Denis',
+        description: 'Adhesivo transparente hipoalergénico para pestañas en tira y grupo J. Denis ($40 MXN). Acabado invisible y secado rápido. Menudeo y mayoreo MX.',
+    },
+    'jade-rizado-de-pestanas-57cge': {
+        title: 'Kit Jade Rizado de Pestañas ($250 MXN) | J. Denis Oficial',
+        description: 'Compra Kit Jade de Rizado de Pestañas J. Denis ($250 MXN): Gel Ondulante, Neutralizante, Adhesivo y Rulos. Duración 6-8 semanas. Envío México.',
+    },
+    'blue-lash-lifting-tvd65': {
+        title: 'Kit Blue Lash Lifting Profesional ($500) | J. Denis',
+        description: 'Kit Blue Lash Lifting J. Denis ($500 MXN) para elevación y rizado profesional de pestañas de 6 a 8 semanas. Venta menudeo y mayoreo en México.',
+    },
+    'brow-henna1': {
+        title: 'Kit Brow Henna J. Denis Rubor Cejas ($1,200) | Oficial',
+        description: 'Set Brow Henna J. Denis ($1,200 MXN): rubor y sombra semipermanente para cejas de larga duración en piel y vello. Directo de fábrica en México.',
+    },
+    'mezclador-de-henna': {
+        title: 'Mezclador Eléctrico de Henna y Pigmentos ($180) | J. Denis',
+        description: 'Mezclador de Henna y Pigmentos profesional J. Denis ($180 MXN). Emulsiona tintes y Brow Henna sin grumos en segundos. Envíos a todo México.',
+    },
+    'microbrush-10-pzas': {
+        title: 'Microbrush Precisión Pestañas 10 pzas ($30) | J. Denis',
+        description: 'Paquete de 10 aplicadores Microbrush sin pelusa J. Denis ($30 MXN) para Lash Lifting, extensiones, laminado y retiro de adhesivo en México.',
     },
     'godete-cristal': {
         title: 'Godete de Cristal para Henna y Pigmentos ($30) | J. Denis',
@@ -154,22 +174,120 @@ const PRODUCT_OVERRIDES = {
         title: 'After Care J. Denis Post Lash Lifting ($500) | Oficial',
         description: 'Tratamiento After Care J. Denis ($500 MXN) para cuidado post Lash Lifting y Laminado de Cejas. Hidrata, sella la cutícula y prolonga el efecto.',
     },
-    'curva-lc-015-combo': {
-        title: 'Extensiones Pestañas Curva LC 0.15 Foxy Eye | J. Denis',
-        description: 'Blíster Extensiones de Pestañas Curva LC 0.15 Mixta J. Denis ($280 MXN). Base recta de alta retención ideal para párpado encapotado y Foxy Eye.',
+    'curva-l-0-10-combo': {
+        title: 'Extensiones Pestañas Curva L y LC ($350) | J. Denis',
+        description: 'Blíster Extensiones de Pestañas Curva Especial L y LC Combo Mixto J. Denis ($350 MXN). Base recta de alta retención ideal para Foxy Eye y Cat Eye.',
     },
-    'curva-lc-010-combo': {
-        title: 'Extensiones Pestañas Curva LC 0.10 Mixta | J. Denis',
-        description: 'Blíster Extensiones de Pestañas Curva LC 0.10 Mixta J. Denis ($280 MXN). Ligereza superior y máxima retención para diseños Foxy Eye y Cat Eye.',
+    'adhesivo-individual-para-pads-lifting': {
+        title: 'Adhesivo para Pads de Lash Lifting ($60 MXN) | J. Denis',
+        description: 'Adhesivo profesional J. Denis para fijar pads y pestañas en Lash Lifting y Rizado ($60 MXN). Secado controlado y fácil retiro. Envío en México.',
     },
-    'adhesivo-pads-lifting': {
-        title: 'Adhesivo para Pads de Lash Lifting y Rizado | J. Denis',
-        description: 'Adhesivo hidrosoluble J. Denis para fijar pads de silicón y pestañas en Lash Lifting y Rizado. Secado controlado y fácil retiro con agua.',
-    },
-    'adhesivo-rulos-blue': {
+    'adhesivo-para-rulos-blue': {
         title: 'Adhesivo Blue Rulos y Pads Rizado ($60 MXN) | J. Denis',
         description: 'Adhesivo para Rulos y Pads línea Blue J. Denis ($60 MXN). Fijación firme y rápida para rizado permanente de pestañas y lash lifting profesional.',
     },
+};
+
+const LEGACY_SLUG_TO_CANONICAL = {
+    'laminado-cejas': 'laminado',
+    'laminado-de-cejas': 'laminado',
+    'godete-cristal': 'godete-de-cristal',
+    'activador-henna': 'activador-de-henna',
+    'kit-brow-henna': 'brow-henna1',
+    'brow-henna': 'brow-henna1',
+    'kit-lash-lifting': 'lash-lifting',
+    'kit-lash-lifting-profesional': 'lash-lifting',
+    'agua-micelar': 'aguami',
+    'desmaquillante-bifasico': 'desmaquillante',
+    'tratamiento-alargador': 'tratamiento-alargador-para-cejas-y-pestanas',
+    'anillo-10-contenedores': 'anillodiez',
+    'blue-lash-lifting': 'blue-lash-lifting-tvd65',
+    'shot-hidratante-15': 'shot15',
+    'tintura-topica-castano-medio': 'tintura-topica-negro',
+    'tintura-topica-castano-oscuro': 'tintura-topica-negro',
+    'sellador-tintura-topica': 'tintura-topica-negro',
+    'chocolate-pigmento-cejas': 'chocolate-pigmento-para-cejas',
+    'light-brown-pigmento-cejas': 'chocolate-pigmento-para-cejas',
+    'dark-red-pigmento-cejas': 'chocolate-pigmento-para-cejas',
+    'beige-pigmento-cejas': 'chocolate-pigmento-para-cejas',
+    'brown-gray-pigmento-cejas': 'chocolate-pigmento-para-cejas',
+    'pigmento-pestanas': 'pigmento-para-pestanas',
+    'mascara-acondicionadora': 'mascara-acondicionadora-de-pestanas',
+    'mascara-microfibras-alargadoras': 'mascara-para-pestanas-con-microfibras-alargadoras',
+    'mascara-vitamina-e-queratina': 'mascara-para-pestanas-con-vitamina-e-y-queratina',
+    'adhesivo-latex-transparente': 'adhesivo-individual-para-pads-lifting',
+    'adhesivo-pads-lifting': 'adhesivo-individual-para-pads-lifting',
+    'adhesivo-latex-blanco': 'adhesivo-libre-de-latex-blanco',
+    'adhesivo-negro-grupo': 'adhesivo-negro-pestanas-en-grupo',
+    'adhesivo-transparente-grupo': 'adhesivo-transparente-pestanas-en-tira-ihi1',
+    'adhesivo-rulos-blue': 'adhesivo-para-rulos-blue',
+    'adhesivo-balsamo-butter-30gr': 'abb30',
+    'adhesivo-balsamo-20gr': 'adhesivo-balsamo',
+    'mezclador-henna': 'mezclador-de-henna',
+    'plantillas-cejas': 'plantilla_henna',
+    'stencil-cejas': 'plant6',
+    'gel-reestructurante-cejas': 'gel-reestructurante-para-diseno-de-cejas',
+    'gel-reestructurante-blue': 'ind5',
+    'reactor-pigmento': 'reactor-para-pigmento',
+    'reestructurante-pigmento': 'reestructurante-pigmento-para-cejas-y-pestanas',
+    'arco-diseno-cejas': 'arco-para-diseno-de-cejas',
+    'regla-curva-plastica': 'regla-curva-plastica-para-diseno',
+    'j-eyebrow': 'eyemajic',
+    'brocha-limpieza': 'brocha-para-limpieza',
+    'sellador-extensiones': 'sellador-para-extensiones-de-pestanas-negro',
+    'botox-cejas-pestanas': 'botox-para-cejas-y-pestanas',
+    'botox-pestanas': 'botox-para-cejas-y-pestanas',
+    'lampara-media-luna': 'lampara-media-luna-cex',
+    'pano-limpiador-boquilla': 'pano-limpiador-de-boquilla',
+    'pinza-colocar': 'pinza-para-colocar',
+    'pinza-ele-extensiones': 'pinza-ele-para-extensiones',
+    'pinza-punta-extensiones': 'pinza-punta-para-extensiones',
+    'pinza-keratina-grupo': 'keraplata',
+    'pinza-vetus-mcs12': 'pinza-vetus-mcs-12',
+    'lash-tool-2en1': 'herramienta-para-lifting-2-en-1',
+    'peine-lash-lifting': 'peinelifting',
+    'repuesto-maniqui-microblading': 'repuesto-de-maniqui-para-microblading',
+    'pestana-grupo-racimo': 'pestanas-en-grupo-o-racimo',
+    'pestana-grupo-racimo-azul': 'pestanas-en-grupo-o-racimo',
+    'extensiones-grupo-pro': 'extensiones-en-grupo-pro',
+    'quitapestanas-liquido-grupo': 'quitapestanas-liquido-pestanas-en-grupo',
+    'lash-primer': 'primerjd',
+    'cepillo-individual-pestanas': 'cepind',
+    'cepillos10-pestanas': 'cepillos10',
+    'limpiador-impurezas-blue': 'limpiador-de-impurezas-blue',
+    'abanicos-2d-b-015-10': 'curva-b-0-15-dimensional-2d-10mm',
+    'abanicos-4d-d-007': 'curva-b-0-15-dimensional-4d-10-mm',
+    'abanicos-5d-b-015-10': 'curva-b-0-15-dimensional-5d-10-mm',
+    'abanicos-5d-c-007': 'curva-b-0-15-dimensional-5d-10-mm',
+    'gold-curva-b-005': 'gob05c',
+    'gold-curva-c-012': 'gob05c',
+    'gold-curva-b-010': 'gob05c',
+    'gold-curva-b-020': 'gob05c',
+    'curva-c-025-combo': 'curva-b-0-10-combo',
+    'curva-c-015-combo': 'curva-b-0-10-combo',
+    'curva-d-025-combo': 'curva-b-0-10-combo',
+    'curva-cc-015-mix': 'curva-b-0-10-combo',
+    'curva-lc-015-combo': 'curva-l-0-10-combo',
+    'curva-lc-010-combo': 'curva-l-0-10-combo',
+    'anillo-copa-volumen-10': 'anillo-copa-volumen-10-pzas',
+    'contenedor-anillo-50': 'contenedor-para-anillo-con-50-piezas',
+    'holder-cristal': 'criholder',
+    'espejo-pestanas': 'espejo-para-pestanas',
+    'microbrush-10': 'microbrush-10-pzas',
+    'microbrush-100pz': 'microbrush-10-pzas',
+    'clips-lifting': 'clips3',
+    'cinta-adhesiva-ext': 'cinta-adhesiva',
+    'rulos-desechables-g': 'ruloch',
+    'rulos-adhesivos-curva-m': 'rulos-adhesivos-curva-ch',
+    'jade-rizado-pestanas': 'jade-rizado-de-pestanas-57cge',
+    'piedra-jade': 'piedra',
+    'cristal-adhesivo-65': 'cristal-para-adhesivo-4-5-cm',
+    'air-pump': 'airpump',
+    'easy-fan-curva-c': 'easy-fan',
+    'pestana-c-colores': 'pestana-c-en-colores',
+    'desinfectante-pinzas-pads': 'desinfectante-para-pinzas-y-pads',
+    'perfilador-doble': 'perfilador-doble-paquete-3-pza',
+    'removedor-pink-gel': 'removedor-clear-gel',
 };
 
 const STATIC_ROUTES = [
@@ -436,6 +554,8 @@ export async function prerenderSeoRoutes() {
     }
 
     // 2. Prerender Active Products (/producto/:slug and /producto/:id -> canonical /producto/:slug)
+    const htmlByCanonicalSlug = new Map();
+    const activeSlugSet = new Set(activeProducts.map((p) => p.slug).filter(Boolean));
     if (activeProducts.length > 0) {
         for (const p of activeProducts) {
             const canonicalKey = p.slug || p.id;
@@ -586,12 +706,23 @@ export async function prerenderSeoRoutes() {
             });
 
             writeRouteFile(`producto/${canonicalKey}`, html);
+            htmlByCanonicalSlug.set(canonicalKey, html);
             generatedCount++;
 
-            // Also pre-render the UUID path if different from slug so existing Google-indexed UUID links
+            // Also pre-render the UUID/numeric ID path if different from slug so existing Google-indexed links
             // immediately serve HTTP 200 with <link rel="canonical" href="https://jdenis.store/producto/<slug>" />
             if (p.slug && p.id && p.slug !== p.id) {
                 writeRouteFile(`producto/${p.id}`, html);
+                generatedCount++;
+            }
+        }
+
+        // 2b. Prerender legacy Catalog v1 / Google-indexed slug aliases pointing canonically to Catalog v2 slugs
+        for (const [legacySlug, targetCanonicalSlug] of Object.entries(LEGACY_SLUG_TO_CANONICAL)) {
+            if (activeSlugSet.has(legacySlug)) continue;
+            const targetHtml = htmlByCanonicalSlug.get(targetCanonicalSlug);
+            if (targetHtml) {
+                writeRouteFile(`producto/${legacySlug}`, targetHtml);
                 generatedCount++;
             }
         }

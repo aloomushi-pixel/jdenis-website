@@ -1,8 +1,8 @@
 {
-  "commitSha": "cdc1027 (cdc10272c3dbfd71788404c46f37173907b74650)",
-  "shortSha": "cdc1027",
-  "fullSha": "cdc10272c3dbfd71788404c46f37173907b74650",
-  "commitMessage": "feat(seo,geo-v4.0.2): Page-1 CTR overrides for Catalog v2 slugs (nichiban, laminado, abanicos, botox, gel) & sync llms.txt",
-  "builtAt": "2026-11-28T16:08:30.001Z",
+  "commitSha": "22c9ae1 (22c9ae1809caad6e5320a10783f5e1a8f915f9eb)",
+  "shortSha": "22c9ae1",
+  "fullSha": "22c9ae1809caad6e5320a10783f5e1a8f915f9eb",
+  "commitMessage": "feat(seo,geo-v4.0.3): 1:1 price parity on godete (), activador-de-henna () & after-care () Page-1 CTR overrides",
+  "builtAt": "2026-11-28T21:13:16.630Z",
   "environment": "production"
 }

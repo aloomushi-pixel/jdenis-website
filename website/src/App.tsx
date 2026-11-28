@@ -107,9 +107,9 @@ function Layout() {
   const isAdminOrAccount = location.pathname.startsWith('/admin') || location.pathname.startsWith('/mi-cuenta');
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen w-full max-w-full overflow-x-clip">
       {!isAdminOrAccount && <Header />}
-      <main className="flex-1">
+      <main className="flex-1 w-full min-w-0">
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<Home />} />
