@@ -373,13 +373,14 @@ export async function logAndNotifyCycle({
     // 4. Send Email via Resend ONLY if Anti-Spam Gate permits
     let emailSent = false;
     let resendResponse = null;
+    const activeResendKey = process.env.RESEND_API_KEY || RESEND_API_KEY;
 
-    if (emailGate.send && RESEND_API_KEY) {
+    if (emailGate.send && activeResendKey) {
         try {
             const res = await fetch('https://api.resend.com/emails', {
                 method: 'POST',
                 headers: {
-                    Authorization: `Bearer ${RESEND_API_KEY}`,
+                    Authorization: `Bearer ${activeResendKey}`,
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
