@@ -2,10 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useCartStore } from '../store/cartStore';
+import { usePageMeta } from '../hooks/usePageMeta';
 import { getWebsiteOrderSummary, incrementCouponUsage, markCartConverted, type WebsiteOrder, type WebsiteOrderItem } from '../lib/supabase';
 import { trackEvent } from '../utils/telemetry';
 
 export default function PaymentResult() {
+    usePageMeta({
+        title: 'Confirmación de Pedido | J. Denis',
+        description: 'Estado y folio de confirmación de tu pedido en J. Denis Cosméticos México.',
+        canonical: 'https://jdenis.store/pago-resultado',
+        noindex: true,
+    });
     const [searchParams] = useSearchParams();
     const { clearCart, appliedCoupon, total, itemCount } = useCartStore();
     const hasIncremented = useRef(false);

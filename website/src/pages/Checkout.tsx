@@ -5,6 +5,7 @@ import { useAuthStore } from '../store/authStore';
 import { useCartPromotion } from '../hooks/useCartPromotion';
 import CartPromoBanner from '../components/CartPromoBanner';
 import CouponCard from '../components/CouponCard';
+import { usePageMeta } from '../hooks/usePageMeta';
 import { createMercadoPagoCheckout, markCartConverted, upsertAbandonedCart, validateCoupon } from '../lib/supabase';
 import { trackEvent } from '../utils/telemetry';
 
@@ -98,6 +99,12 @@ export default function Checkout() {
     const trackedStepsRef = useRef<Set<string>>(new Set());
 
     const isDistributor = user?.role === 'DISTRIBUIDOR';
+    usePageMeta({
+        title: 'Finalizar Compra | J. Denis',
+        description: 'Completa tus datos de envío y pago seguro en la tienda oficial J. Denis México.',
+        canonical: 'https://jdenis.store/checkout',
+        noindex: true,
+    });
     const isCouponValid = appliedCoupon && promotion.subtotal >= appliedCoupon.min_purchase;
 
     const rawCouponDiscount = appliedCoupon
@@ -355,17 +362,17 @@ export default function Checkout() {
                                         data-qty-stepper="true"
                                         onClick={() => updateQuantity(item.id, item.quantity - 1)}
                                         aria-label="Reducir cantidad"
-                                        className="w-8 h-8 min-w-[36px] min-h-[36px] flex items-center justify-center text-navy hover:text-gold font-semibold"
+                                        className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center text-navy hover:text-gold font-semibold text-base"
                                     >
                                         −
                                     </button>
-                                    <span className="px-2 text-xs font-semibold text-navy">{item.quantity}</span>
+                                    <span className="px-2.5 text-xs font-semibold text-navy">{item.quantity}</span>
                                     <button
                                         type="button"
                                         data-qty-stepper="true"
                                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
                                         aria-label="Aumentar cantidad"
-                                        className="w-8 h-8 min-w-[36px] min-h-[36px] flex items-center justify-center text-navy hover:text-gold font-semibold"
+                                        className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center text-navy hover:text-gold font-semibold text-base"
                                     >
                                         +
                                     </button>
@@ -379,7 +386,7 @@ export default function Checkout() {
                             type="button"
                             onClick={() => removeItem(item.id)}
                             aria-label={`Quitar ${item.name}`}
-                            className="min-w-[36px] min-h-[36px] flex items-center justify-center text-charcoal/35 hover:text-red-600 transition-colors"
+                            className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center text-charcoal/35 hover:text-red-600 transition-colors shrink-0"
                         >
                             ✕
                         </button>
@@ -446,8 +453,26 @@ export default function Checkout() {
                         </span>
                     </button>
                     {mobileSummaryOpen && (
-                        <div className="px-4 pb-4 pt-2 border-t border-charcoal/10 bg-cream/30">
+                        <div className="px-4 pb-4 pt-2 border-t border-charcoal/10 bg-cream/30 space-y-3">
                             {renderOrderItemsList()}
+                            <div className="pt-3 border-t border-charcoal/10 space-y-1.5 text-xs text-charcoal/80">
+                                <div className="flex justify-between">
+                                    <span>Productos ({promotion.itemCount})</span>
+                                    <span className="font-medium text-navy">${subtotal.toLocaleString('es-MX')} MXN</span>
+                                </div>
+                                {totalDiscountAmount > 0 && (
+                                    <div className="flex justify-between text-emerald-700 font-medium">
+                                        <span>Descuentos aplicados</span>
+                                        <span>-${totalDiscountAmount.toLocaleString('es-MX')} MXN</span>
+                                    </div>
+                                )}
+                                <div className="flex justify-between">
+                                    <span>Envío nacional a domicilio</span>
+                                    <span className={promotion.isFreeShipping ? 'font-semibold text-emerald-700' : 'font-medium text-navy'}>
+                                        {promotion.isFreeShipping ? 'GRATIS' : `$${shippingCost} MXN (gratis desde $2,000)`}
+                                    </span>
+                                </div>
+                            </div>
                         </div>
                     )}
                 </div>
@@ -525,14 +550,16 @@ export default function Checkout() {
 
                             {/* Paso 2: Dirección de Envío (con autocompletado automático de Estado por CP) */}
                             <section className="bg-white rounded-2xl p-5 sm:p-7 shadow-luxury border border-charcoal/5">
-                                <div className="flex items-center justify-between gap-2 mb-5">
+                                <div className="mb-5">
                                     <h2 className="font-serif text-lg sm:text-xl text-navy flex items-center gap-2.5">
                                         <span className="flex items-center justify-center w-7 h-7 rounded-full bg-forest text-white text-xs font-bold">2</span>
                                         ¿A dónde enviamos tu pedido?
                                     </h2>
-                                    <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
-                                        {promotion.isFreeShipping ? 'Envío GRATIS' : `Envío $${shippingCost} MXN`}
-                                    </span>
+                                    <p className="text-xs text-charcoal/65 mt-1 pl-9">
+                                        {promotion.isFreeShipping
+                                            ? '🚚 Tu pedido cuenta con Envío Nacional GRATIS aplicado.'
+                                            : `Tarifa de envío nacional a domicilio: $${shippingCost} MXN (envío gratis en compras desde $2,000 MXN).`}
+                                    </p>
                                 </div>
 
                                 <div className="grid sm:grid-cols-3 gap-4">
@@ -630,7 +657,7 @@ export default function Checkout() {
                                         <button
                                             type="button"
                                             onClick={() => setShowNotesField(true)}
-                                            className="min-h-[38px] text-xs font-semibold text-forest hover:text-gold transition-colors"
+                                            className="min-h-[44px] inline-flex items-center py-2 text-xs font-semibold text-forest hover:text-gold transition-colors"
                                         >
                                             + Agregar nota o instrucción especial de entrega (opcional)
                                         </button>

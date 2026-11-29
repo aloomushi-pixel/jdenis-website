@@ -1,8 +1,8 @@
 {
-  "commitSha": "e9dd0fe (e9dd0feaf8d442925bfbd32ba2a467d62d23bac9)",
-  "shortSha": "e9dd0fe",
-  "fullSha": "e9dd0feaf8d442925bfbd32ba2a467d62d23bac9",
-  "commitMessage": "fix(ux,seo,geo-v4.0.5): guard null WebView localStorage/sessionStorage, detect Cici/Doubao AI referrals & clean truncated SEO titles",
-  "builtAt": "2026-11-29T16:11:14.184Z",
+  "commitSha": "5ba7901 (5ba7901128d09fbabc89e28287f69cd7ba506bfc)",
+  "shortSha": "5ba7901",
+  "fullSha": "5ba7901128d09fbabc89e28287f69cd7ba506bfc",
+  "commitMessage": "feat(seo,geo-v4.0.6): add Page-1/ChatGPT CTR overrides for henna-directa & kit-lash-lifting-gold1 plus 94 remaining legacy slug canonicals",
+  "builtAt": "2026-11-29T21:08:58.502Z",
   "environment": "production"
 }
