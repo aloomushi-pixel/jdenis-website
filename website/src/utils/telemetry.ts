@@ -106,6 +106,13 @@ export function detectTrafficAttribution(): { attribution_channel: string; ai_en
             result = { attribution_channel: 'geo_ai', ai_engine: 'Gemini' };
         } else if (combined.includes('copilot.microsoft.com')) {
             result = { attribution_channel: 'geo_ai', ai_engine: 'Copilot' };
+        } else if (
+            combined.includes('f_link_type=f_linkinlinenote') ||
+            combined.includes('sec_link_scene=im') ||
+            combined.includes('cici.com') ||
+            combined.includes('doubao.com')
+        ) {
+            result = { attribution_channel: 'geo_ai', ai_engine: 'Cici / Doubao AI' };
         } else if (/google\.|bing\.|duckduckgo\.|yahoo\./i.test(ref)) {
             result = { attribution_channel: 'organic_search', ai_engine: null };
         } else if (/instagram\.|facebook\.|tiktok\.|t\.co|youtube\./i.test(ref)) {

@@ -88,6 +88,27 @@ const SEARCH_STOPWORDS = new Set([
     'con', 'sin', 'por', 'para', 'que', 'mas', 'como', 'uso', 'tipo', 'kit', 'set',
 ]);
 
+function cleanTruncatedTitleFragment(fragment: string): string {
+    let out = fragment.trim();
+    // Strip unclosed opening parenthesis tail (e.g. "Kit Extensiones (PRO /" -> "Kit Extensiones")
+    const lastOpen = out.lastIndexOf('(');
+    const lastClose = out.lastIndexOf(')');
+    if (lastOpen !== -1 && lastOpen > lastClose) {
+        out = out.slice(0, lastOpen).trim();
+    }
+    // Strip trailing punctuation/slashes and dangling Spanish connectors/prepositions
+    for (let i = 0; i < 3; i++) {
+        const next = out
+            .replace(/[\(\[\/,:;—–-]+$/g, '')
+            .trim()
+            .replace(/\s+(?:y|e|o|u|de|del|la|el|los|las|en|con|sin|por|para|al|a)$/i, '')
+            .trim();
+        if (next === out) break;
+        out = next;
+    }
+    return out;
+}
+
 export function clampSeoTitle(rawTitle: string, maxLen = 60): string {
     const clean = (rawTitle || '').replace(/\s+/g, ' ').trim();
     if (clean.length <= maxLen) return clean;
@@ -98,11 +119,11 @@ export function clampSeoTitle(rawTitle: string, maxLen = 60): string {
         const withShortBrand = /j\.?\s*denis/i.test(left) ? left : `${left} | J. Denis`;
         if (withShortBrand.length <= maxLen) return withShortBrand;
         const maxLeft = Math.max(20, maxLen - 11); // room for " | J. Denis"
-        const cutLeft = left.slice(0, maxLeft).replace(/\s+\S*$/, '').replace(/[,:;—–-]+$/, '').trim();
+        const cutLeft = cleanTruncatedTitleFragment(left.slice(0, maxLeft).replace(/\s+\S*$/, ''));
         const rebuilt = /j\.?\s*denis/i.test(cutLeft) ? cutLeft : `${cutLeft} | J. Denis`;
         if (rebuilt.length <= maxLen) return rebuilt;
     }
-    return clean.slice(0, maxLen).replace(/\s+\S*$/, '').trim();
+    return cleanTruncatedTitleFragment(clean.slice(0, maxLen).replace(/\s+\S*$/, ''));
 }
 
 export function clampSeoDescription(rawDesc: string, maxLen = 160): string {
@@ -899,6 +920,8 @@ export const LEGACY_PRODUCT_SLUG_ALIASES: Record<string, string> = {
     'desinfectante-pinzas-pads': 'desinfectante-para-pinzas-y-pads',
     'perfilador-doble': 'perfilador-doble-paquete-3-pza',
     'removedor-pink-gel': 'removedor-clear-gel',
+    'curva-c-005-3d': 'curva-c-0-05-dimensional-3d-combo',
+    'crema-fijadora-paso-2': 'crema-fijadora-lifting',
 };
 
 /**

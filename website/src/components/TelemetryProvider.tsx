@@ -64,17 +64,21 @@ export default function TelemetryProvider() {
         window.addEventListener('unhandledrejection', handleRejection);
 
         if (isPWAStandalone()) {
-            const pwaSessionTracked = sessionStorage.getItem('jdennis_pwa_session_tracked');
-            if (!pwaSessionTracked) {
-                sessionStorage.setItem('jdennis_pwa_session_tracked', '1');
-                trackEvent({
-                    event_name: 'pwa_session_start',
-                    event_category: 'pwa',
-                    metadata: {
-                        display_mode: 'standalone',
-                        user_agent: navigator.userAgent,
-                    },
-                });
+            try {
+                const pwaSessionTracked = window.sessionStorage?.getItem('jdennis_pwa_session_tracked');
+                if (!pwaSessionTracked) {
+                    window.sessionStorage?.setItem('jdennis_pwa_session_tracked', '1');
+                    trackEvent({
+                        event_name: 'pwa_session_start',
+                        event_category: 'pwa',
+                        metadata: {
+                            display_mode: 'standalone',
+                            user_agent: navigator.userAgent,
+                        },
+                    });
+                }
+            } catch {
+                // ignore restricted WebView storage errors
             }
         }
 

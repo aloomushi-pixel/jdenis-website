@@ -30,9 +30,13 @@ function lazyWithRetry<T extends ComponentType<any>>(
       const isChunkError =
         /Failed to fetch dynamically imported module|Importing a module script failed|ChunkLoadError/i.test(msg);
       if (isChunkError && typeof window !== 'undefined') {
-        const key = `jdenis_chunk_reload_${window.location.pathname}`;
-        if (!sessionStorage.getItem(key)) {
-          sessionStorage.setItem(key, '1');
+        try {
+          const key = `jdenis_chunk_reload_${window.location.pathname}`;
+          if (!window.sessionStorage?.getItem(key)) {
+            window.sessionStorage?.setItem(key, '1');
+            window.location.reload();
+          }
+        } catch {
           window.location.reload();
         }
       }
@@ -206,13 +210,21 @@ function App() {
 
   // Show PWA banner after engagement (4s for logged-in users, 25s for visitors) — max once per week
   useEffect(() => {
-    const lastShown = localStorage.getItem('pwa-prompt-shown');
-    const oneWeek = 7 * 24 * 60 * 60 * 1000;
-    if (lastShown && Date.now() - Number(lastShown) < oneWeek) return;
+    try {
+      const lastShown = window.localStorage?.getItem('pwa-prompt-shown');
+      const oneWeek = 7 * 24 * 60 * 60 * 1000;
+      if (lastShown && Date.now() - Number(lastShown) < oneWeek) return;
+    } catch {
+      return;
+    }
     const delayMs = isAuthenticated ? 4000 : 25000;
     const t = setTimeout(() => {
       setShowPWA(true);
-      localStorage.setItem('pwa-prompt-shown', String(Date.now()));
+      try {
+        window.localStorage?.setItem('pwa-prompt-shown', String(Date.now()));
+      } catch {
+        // ignore restricted WebView storage errors
+      }
     }, delayMs);
     return () => clearTimeout(t);
   }, [isAuthenticated]);

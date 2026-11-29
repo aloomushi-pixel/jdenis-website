@@ -12,8 +12,8 @@ export default function Academy() {
     const [loading, setLoading] = useState(true);
 
     usePageMeta({
-        title: 'Academia J. Denis — Cursos con Constancia DC-3 y Certificación STPS',
-        description: 'Cursos profesionales de lash lifting, laminado de cejas y cisteamina estabilizada con constancia DC-3 válida ante la STPS. Imparte la Maestra Gabriela Elizalde.',
+        title: 'Academia J. Denis CDMX | Cursos Cejas y Pestañas DC-3 STPS',
+        description: 'Cursos certificados STPS (DC-3) en Academia J. Denis: laminado y planchado de cejas, lash lifting con cisteamina, brow henna y extensiones.',
         canonical: 'https://jdenis.store/academia',
         jsonLd: [
             {

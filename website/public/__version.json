@@ -1,8 +1,8 @@
 {
-  "commitSha": "22c9ae1 (22c9ae1809caad6e5320a10783f5e1a8f915f9eb)",
-  "shortSha": "22c9ae1",
-  "fullSha": "22c9ae1809caad6e5320a10783f5e1a8f915f9eb",
-  "commitMessage": "feat(seo,geo-v4.0.3): 1:1 price parity on godete (), activador-de-henna () & after-care () Page-1 CTR overrides",
-  "builtAt": "2026-11-28T21:13:16.630Z",
+  "commitSha": "2c4b699 (2c4b69999c5ccc137f5ad6161a521b4f4c357821)",
+  "shortSha": "2c4b699",
+  "fullSha": "2c4b69999c5ccc137f5ad6161a521b4f4c357821",
+  "commitMessage": "chore(notifier): evaluate RESEND_API_KEY dynamically inside logAndNotifyCycle",
+  "builtAt": "2026-11-29T02:10:45.368Z",
   "environment": "production"
 }
