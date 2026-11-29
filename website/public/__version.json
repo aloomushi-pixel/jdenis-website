@@ -1,8 +1,8 @@
 {
-  "commitSha": "2c4b699 (2c4b69999c5ccc137f5ad6161a521b4f4c357821)",
-  "shortSha": "2c4b699",
-  "fullSha": "2c4b69999c5ccc137f5ad6161a521b4f4c357821",
-  "commitMessage": "chore(notifier): evaluate RESEND_API_KEY dynamically inside logAndNotifyCycle",
-  "builtAt": "2026-11-29T02:10:45.368Z",
+  "commitSha": "e9dd0fe (e9dd0feaf8d442925bfbd32ba2a467d62d23bac9)",
+  "shortSha": "e9dd0fe",
+  "fullSha": "e9dd0feaf8d442925bfbd32ba2a467d62d23bac9",
+  "commitMessage": "fix(ux,seo,geo-v4.0.5): guard null WebView localStorage/sessionStorage, detect Cici/Doubao AI referrals & clean truncated SEO titles",
+  "builtAt": "2026-11-29T16:11:14.184Z",
   "environment": "production"
 }
