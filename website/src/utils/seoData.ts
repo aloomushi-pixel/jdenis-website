@@ -411,7 +411,12 @@ export const CATEGORY_SEO_DATA: Record<string, CategorySEOInfo> = {
             'Adhesivos hidrosolubles para lifting y de cianoacrilato médico para extensiones.'
         ],
         usageTips: 'Agita vigorosamente antes de dispensar cada gota y conserva en lugar fresco lejos de la luz solar directa.',
-        faqs: []
+        faqs: [
+            {
+                question: '¿Qué adhesivo J. Denis se recomienda para pestañas en grupo, tira y lash lifting?',
+                answer: 'Contamos con Adhesivo con Keratina para pestañas en grupo ($60 MXN), Adhesivo IHI para tira ($40 MXN), Adhesivo hidrosoluble o Butter Balm para pads de Lash Lifting y adhesivos quirúrgicos Elite Power y Low Fume para extensiones.',
+            },
+        ]
     },
     'Tratamientos': {
         category: 'Tratamientos',
@@ -431,6 +436,120 @@ export const CATEGORY_SEO_DATA: Record<string, CategorySEOInfo> = {
             'Excelente producto de venta cruzada en estéticas y mostradores de cosméticos.'
         ],
         usageTips: 'Aplica diariamente por la mañana y noche sobre cejas y pestañas limpias desde la raíz hasta las puntas.',
+        faqs: [
+            {
+                question: '¿Qué tratamiento post-lifting recomiendan para hidratar cejas y pestañas?',
+                answer: 'Recomendamos After Care J. Denis, Botox con Queratina, Gel Reestructurante y la Máscara Acondicionadora para sellar la cutícula y prolongar la duración del levantamiento.',
+            },
+        ]
+    },
+    'Extensiones y Pestañas': {
+        category: 'Extensiones y Pestañas',
+        h1Title: 'Extensiones de Pestañas, Abanicos Prearmados y Pestañas en Grupo',
+        metaTitle: 'Extensiones de Pestañas y Abanicos Prearmados | J. Denis',
+        metaDescription: 'Blísters de Extensiones de Pestañas Clásicas, Curva L/LC, Easy Fan y Abanicos Prearmados 2D a 5D J. Denis. Menudeo y mayoreo directo de fábrica MX.',
+        genericKeywords: [
+            'abanicos prearmados pestañas',
+            'extensiones de pestañas curva LC',
+            'pestañas de grupo con keratina',
+            'insumos para lashistas mayoreo México'
+        ],
+        b2cSummary: 'Fibras tecnológicas ultraligeras de acabado mate natural en curvas B, C, CC, D, L y LC, además de abanicos prearmados simétricos y pestañas de grupo.',
+        b2bWholesalePitch: 'Blísters de alto rendimiento y excelente retención con precios escalonados directo de fábrica para lashistas y academias.',
+        keyBenefits: [
+            'Abanicos prearmados 2D, 3D, 4D y 5D con base fina de rápida aplicación.',
+            'Curvas especiales L y LC ideales para Foxy Eye y párpado encapotado.'
+        ],
+        usageTips: 'Selecciona la longitud y grosor adecuados a la pestaña natural asegurando aislamiento limpio antes de acoplar cada extensión.',
+        faqs: [
+            {
+                question: '¿Cuentan con abanicos prearmados y curvas especiales L y LC?',
+                answer: 'Sí, disponemos de blísters de Abanicos Prearmados (2D a 5D), pestañas Easy Fan y combos mixtos en Curva L y LC de 8 a 15 mm.',
+            },
+        ]
+    },
+    'Lash Curling y Botox': {
+        category: 'Lash Curling y Botox',
+        h1Title: 'Rizado Permanente de Pestañas, Gel Ondulante y Botox Capilar',
+        metaTitle: 'Rizado de Pestañas, Gel Ondulante y Botox | J. Denis',
+        metaDescription: 'Kits de Rizado Permanente Jade y Blue, Gel Ondulante, Neutralizante y Botox con Queratina J. Denis. Duración 6-8 semanas. Envío a todo México.',
+        genericKeywords: [
+            'kit rizado de pestañas J Denis',
+            'gel ondulante para pestañas',
+            'botox para pestañas y cejas',
+            'rulos para rizado permanente'
+        ],
+        b2cSummary: 'La línea clásica creadora del rizado de pestañas en México, complementada con tratamientos intensivos de Botox e hidratación profunda.',
+        b2bWholesalePitch: 'Kits completos y reposición individual de fases ondulante, neutralizante y reestructurante con máxima rentabilidad por servicio.',
+        keyBenefits: [
+            'Rizado uniforme con duración de 6 a 8 semanas.',
+            'Botox capilar enriquecido con queratina, vitaminas y pantenol.'
+        ],
+        usageTips: 'Respeta el tiempo de pose de 10 a 15 minutos del gel ondulante según el grosor de la pestaña y sella siempre con neutralizante y Botox.',
+        faqs: [
+            {
+                question: '¿Cuánto dura el rizado de pestañas con la línea Jade o Blue J. Denis?',
+                answer: 'El efecto permanece de 6 a 8 semanas siguiendo el ciclo natural de renovación de la pestaña.',
+            },
+        ]
+    },
+    'Herramientas, Pinzas y Equipo': {
+        category: 'Herramientas, Pinzas y Equipo',
+        h1Title: 'Pinzas Profesionales, Cepillos Lifting y Herramientas de Visagismo',
+        metaTitle: 'Pinzas Vetus, Cepillos Lifting y Herramientas | J. Denis',
+        metaDescription: 'Pinzas de precisión para extensiones, cepillos para lash lifting, godete de cristal, microbrush y lámparas profesionales J. Denis en México.',
+        genericKeywords: [
+            'pinzas para extensiones de pestañas',
+            'cepillo para lifting de pestañas',
+            'godete de cristal para henna',
+            'herramientas diseño de cejas'
+        ],
+        b2cSummary: 'Instrumental calibrado de acero inoxidable, herramientas de aislamiento para lifting y equipo de iluminación LED para cabina.',
+        b2bWholesalePitch: 'Equipa academias, kits de alumnas y cabinas profesionales con herramientas duraderas a precio de fabricante.',
+        keyBenefits: [
+            'Pinzas calibradas para técnica clásica, volumen ruso y pestañas de grupo.',
+            'Herramientas ergonómicas de mapeo, visagismo y separación milimétrica.'
+        ],
+        usageTips: 'Desinfecta tus pinzas, peines y godetes de cristal antes y después de cada servicio con solución desinfectante libre de corrosión.',
+        faqs: []
+    },
+    'Accesorios y Consumibles': {
+        category: 'Accesorios y Consumibles',
+        h1Title: 'Cinta Nichiban, Parches Hidrogel y Consumibles para Cabina',
+        metaTitle: 'Cinta Nichiban, Parches Hidrogel y Consumibles | J. Denis',
+        metaDescription: 'Consumibles profesionales para lashistas y cejistas: Cinta Nichiban hipoalergénica, parches hidrogel, anillos, cepillos y activador J. Denis MX.',
+        genericKeywords: [
+            'cinta nichiban pestañas',
+            'parches de hidrogel extensiones',
+            'cepillos desechables pestañas',
+            'consumibles para lashistas mayoreo'
+        ],
+        b2cSummary: 'Insumos hipoalergénicos y desechables esenciales para garantizar higiene, rapidez y comodidad en cada aplicación de cejas y pestañas.',
+        b2bWholesalePitch: 'Abastecimiento continuo por paquete y volumen para salones y distribuidoras en los 32 estados de México.',
+        keyBenefits: [
+            'Cinta médica hipoalergénica Nichiban de retiro suave sin dolor.',
+            'Consumibles libres de pelusa para máxima retención de adhesivos.'
+        ],
+        usageTips: 'Utiliza consumibles nuevos y sellados en cada clienta para mantener estándares clínicos de higiene en tu estudio.',
+        faqs: []
+    },
+    'Paquetes Buen Fin': {
+        category: 'Paquetes Buen Fin',
+        h1Title: 'Paquetes y Sets Profesionales J. Denis a Precio Especial',
+        metaTitle: 'Paquetes y Kits Profesionales en Promoción | J. Denis',
+        metaDescription: 'Paquetes y sets profesionales J. Denis para salones, lashistas y estudios de cejas con precio especial directo de fábrica en México.',
+        genericKeywords: [
+            'paquetes de cosméticos profesionales',
+            'kits completos cejas y pestañas',
+            'promociones J Denis México'
+        ],
+        b2cSummary: 'Sets integrales listos para iniciar o reabastecer servicios de Brow Henna, Laminado de Cejas y Lash Lifting con ahorro directo.',
+        b2bWholesalePitch: 'Maximiza el margen de utilidad por servicio adquiriendo paquetes completos directo de fábrica.',
+        keyBenefits: [
+            'Ahorro directo frente a la compra individual de cada producto.',
+            'Fórmulas frescas garantizadas por laboratorio J. Denis.'
+        ],
+        usageTips: 'Revisa los productos incluidos en cada paquete para planificar el número total de servicios rentables en tu cabina.',
         faqs: []
     }
 };
@@ -441,6 +560,7 @@ export function getCategorySEO(category: string): CategorySEOInfo {
     }
     if (category === 'Pigmentos y Brow Henna') return { ...CATEGORY_SEO_DATA['Brow Henna'], category };
     if (category === 'Diseño de Cejas y Microblading') return { ...CATEGORY_SEO_DATA['Diseño de Cejas'], category };
+    if (category === 'Adhesivos, Higiene y Preparadores') return { ...CATEGORY_SEO_DATA['Adhesivos'], category };
     if (category === 'Máscaras y Tratamientos' && CATEGORY_SEO_DATA['Tratamientos']) return { ...CATEGORY_SEO_DATA['Tratamientos'], category };
     return {
         category,
@@ -837,6 +957,21 @@ export const GSC_PRODUCT_SEO_OVERRIDES: Record<string, ProductGscSeoOverride> = 
     'mascara-acondicionadora-de-pestanas': {
         metaTitle: 'Máscara Acondicionadora Post Lifting ($60) | J. Denis',
         metaDescription: 'Máscara Acondicionadora de Pestañas J. Denis ($60 MXN): gel nutritivo post-lifting y cuidado diario que hidrata, fija y da brillo. Envíos MX.',
+        extraFaqs: [],
+    },
+    'sellador-para-extensiones-de-pestanas-negro': {
+        metaTitle: 'Sellador Protector Extensiones Pestañas ($50) | J. Denis',
+        metaDescription: 'Sellador Protector para Extensiones de Pestañas J. Denis ($50 MXN, Negro o Transparente). Prolonga la retención del adhesivo. Envíos a México.',
+        extraFaqs: [
+            {
+                question: '¿Para qué sirve el Sellador Protector para Extensiones de Pestañas J. Denis?',
+                answer: 'Forma una película protectora contra humedad, sudor y polvo sobre la unión del adhesivo, prolongando la retención de las extensiones en presentación Transparente o Negro.',
+            },
+        ],
+    },
+    'laminado-por-3': {
+        metaTitle: 'Paquete 3 Kits Laminado de Cejas ($500 MXN) | J. Denis',
+        metaDescription: 'Paquete de 3 Kits de Laminado de Cejas J. Denis ($500 MXN, hasta 90 aplicaciones). Precio especial para estudios y especialistas en México.',
         extraFaqs: [],
     },
 };

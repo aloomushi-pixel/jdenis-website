@@ -217,6 +217,14 @@ const PRODUCT_OVERRIDES = {
         title: 'Máscara Acondicionadora Post Lifting ($60) | J. Denis',
         description: 'Máscara Acondicionadora de Pestañas J. Denis ($60 MXN): gel nutritivo post-lifting y cuidado diario que hidrata, fija y da brillo. Envíos MX.',
     },
+    'sellador-para-extensiones-de-pestanas-negro': {
+        title: 'Sellador Protector Extensiones Pestañas ($50) | J. Denis',
+        description: 'Sellador Protector para Extensiones de Pestañas J. Denis ($50 MXN, Negro o Transparente). Prolonga la retención del adhesivo. Envíos a México.',
+    },
+    'laminado-por-3': {
+        title: 'Paquete 3 Kits Laminado de Cejas ($500 MXN) | J. Denis',
+        description: 'Paquete de 3 Kits de Laminado de Cejas J. Denis ($500 MXN, hasta 90 aplicaciones). Precio especial para estudios y especialistas en México.',
+    },
 };
 
 const LEGACY_SLUG_TO_CANONICAL = {

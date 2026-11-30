@@ -1,8 +1,8 @@
 {
-  "commitSha": "5ba7901 (5ba7901128d09fbabc89e28287f69cd7ba506bfc)",
-  "shortSha": "5ba7901",
-  "fullSha": "5ba7901128d09fbabc89e28287f69cd7ba506bfc",
-  "commitMessage": "feat(seo,geo-v4.0.6): add Page-1/ChatGPT CTR overrides for henna-directa & kit-lash-lifting-gold1 plus 94 remaining legacy slug canonicals",
-  "builtAt": "2026-11-29T21:08:58.502Z",
+  "commitSha": "efafa48 (efafa4810a8d778995b620a27c37a39712ea5060)",
+  "shortSha": "efafa48",
+  "fullSha": "efafa4810a8d778995b620a27c37a39712ea5060",
+  "commitMessage": "fix(ux,checkout-v4.0.7): upgrade mobile checkout steppers/remove buttons to 44x44px, clarify mobile shipping summary & add noindex meta",
+  "builtAt": "2026-11-30T16:10:09.130Z",
   "environment": "production"
 }
