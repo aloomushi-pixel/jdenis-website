@@ -300,6 +300,20 @@ export default function ProductDetail() {
         ] : undefined,
     });
 
+    // Redirect obsolete unmapped Catalog v1 UUID routes cleanly to /tienda instead of showing a dead screen
+    useEffect(() => {
+        if (
+            !productsLoading &&
+            !variantsLoading &&
+            !product &&
+            products.length > 0 &&
+            normalizedParam &&
+            /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(normalizedParam)
+        ) {
+            navigate('/tienda', { replace: true });
+        }
+    }, [productsLoading, variantsLoading, product, products.length, normalizedParam, navigate]);
+
     if (productsLoading || (!product && variantsLoading)) {
         return (
             <div className="min-h-screen bg-cream flex items-center justify-center">

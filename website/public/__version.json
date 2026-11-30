@@ -1,8 +1,8 @@
 {
-  "commitSha": "efafa48 (efafa4810a8d778995b620a27c37a39712ea5060)",
-  "shortSha": "efafa48",
-  "fullSha": "efafa4810a8d778995b620a27c37a39712ea5060",
-  "commitMessage": "fix(ux,checkout-v4.0.7): upgrade mobile checkout steppers/remove buttons to 44x44px, clarify mobile shipping summary & add noindex meta",
-  "builtAt": "2026-11-30T16:10:09.130Z",
+  "commitSha": "4ab68af (4ab68af5408c9a6509dade3d36dbabbbc72e5a82)",
+  "shortSha": "4ab68af",
+  "fullSha": "4ab68af5408c9a6509dade3d36dbabbbc72e5a82",
+  "commitMessage": "feat(seo,geo-v4.0.8): map all 10 Catalog v2 Shop categories to dedicated SEO/FAQ metadata, add sellador & laminado-por-3 overrides & update llms.txt URLs",
+  "builtAt": "2026-11-30T21:11:05.540Z",
   "environment": "production"
 }
