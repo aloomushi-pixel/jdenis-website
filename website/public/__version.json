@@ -1,8 +1,8 @@
 {
-  "commitSha": "4ab68af (4ab68af5408c9a6509dade3d36dbabbbc72e5a82)",
-  "shortSha": "4ab68af",
-  "fullSha": "4ab68af5408c9a6509dade3d36dbabbbc72e5a82",
-  "commitMessage": "feat(seo,geo-v4.0.8): map all 10 Catalog v2 Shop categories to dedicated SEO/FAQ metadata, add sellador & laminado-por-3 overrides & update llms.txt URLs",
-  "builtAt": "2026-11-30T21:11:05.540Z",
+  "commitSha": "3affc52 (3affc522583beec37b3ee771bf4d87c4d08fbe7e)",
+  "shortSha": "3affc52",
+  "fullSha": "3affc522583beec37b3ee771bf4d87c4d08fbe7e",
+  "commitMessage": "feat(seo,ux-v4.0.9): map 70 Google-indexed legacy Catalog v1 UUID routes to Catalog v2 canonicals & redirect stale UUIDs to /tienda",
+  "builtAt": "2026-12-01T16:10:32.053Z",
   "environment": "production"
 }

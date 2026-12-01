@@ -498,33 +498,33 @@ const LEGACY_SLUG_TO_CANONICAL = {
 const STATIC_ROUTES = [
     {
         route: 'cejas',
-        title: 'J. Denis Cejas: Laminado, Planchado, Henna y Pigmentos',
+        title: 'J. Denis Cejas: Laminado ($200), Henna y Pigmentos',
         h1: 'Productos Profesionales para Cejas J. Denis: Planchado, Laminado, Henna y Pigmentos',
-        description: 'Catálogo oficial J. Denis Cejas: Kits de Planchado y Laminado con Cisteamina, Brow Henna, Pigmentos y Gel Fijador. Menudeo y mayoreo de fábrica.',
+        description: 'Catálogo oficial J. Denis Cejas directo de fábrica: Laminado con Cisteamina ($200), Pigmentos ($200), Gel Fijador ($60) y Brow Henna en México.',
     },
     {
         route: 'pestanas',
-        title: 'J. Denis Pestañas: Lash Lifting, Rizado y Adhesivos',
+        title: 'J. Denis Pestañas: Rizado ($250), Lifting y Adhesivos',
         h1: 'Productos para Pestañas J. Denis: Lash Lifting, Rizado Permanente, Extensiones y Adhesivos',
-        description: 'Insumos profesionales J. Denis para pestañas: Lash Lifting Cisteamina, Rizado Jade, Extensiones, Adhesivos hipoalergénicos y Botox en México.',
+        description: 'Insumos J. Denis para pestañas directo de fábrica: Rizado Jade ($250), Lash Lifting ($385), Extensiones y Adhesivos ($60). Envíos a todo México.',
     },
     {
         route: 'laminado-de-cejas',
-        title: 'Laminado de Cejas Cisteamina y Planchado | J. Denis',
+        title: 'Laminado de Cejas Cisteamina ($200 MXN) | J. Denis',
         h1: 'Laminado de Cejas y Planchado Profesional J. Denis con Cisteamina',
-        description: 'Kit de Laminado y Planchado de Cejas J. Denis con Cisteamina (30 aplicaciones). Alinea cejas rebeldes sin daño. Menudeo y mayoreo en México.',
+        description: 'Kits de Laminado y Planchado de Cejas J. Denis con Cisteamina desde $200 MXN (30 aplic.). Alinea cejas rebeldes sin daño. Menudeo y mayoreo MX.',
     },
     {
         route: 'lash-lifting',
-        title: 'Kit Lash Lifting Cisteamina, Pads y Adhesivos | J. Denis',
+        title: 'Kit Lash Lifting Cisteamina (Desde $385) | J. Denis',
         h1: 'Lash Lifting J. Denis con Cisteamina: Kits, Monodosis, Pads y Adhesivos',
-        description: 'Catálogo Lash Lifting J. Denis: Kits Evolución con Cisteamina, monodosis, pads anatómicos, adhesivo hidrosoluble y Botox. Menudeo y mayoreo MX.',
+        description: 'Catálogo Lash Lifting J. Denis: Kit PRO ($385), Blue Lifting ($500), Cisteamina, Pads anatómicos y Botox ($650). Menudeo y mayoreo en México.',
     },
     {
         route: 'henna-y-pigmentos',
-        title: 'Brow Henna, Rubor y Pigmentos para Cejas | J. Denis México',
+        title: 'Brow Henna y Pigmentos Cejas (Desde $200) | J. Denis',
         h1: 'Brow Henna, Rubor para Cejas y Pigmentos Profesionales J. Denis',
-        description: 'Compra Brow Henna, Rubor para Cejas, Tintura Tópica, Activador Orgánico y Pigmentos J. Denis. Tonos Chocolate, Castaño y Negro. Menudeo y mayoreo.',
+        description: 'Brow Henna ($1,200), Henna Directa ($370), Pigmentos con Keratina ($200) y Activador ($100) J. Denis. Sombra duradera sin virar a rojo en México.',
     },
     {
         route: 'tienda',

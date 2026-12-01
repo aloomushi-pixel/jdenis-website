@@ -228,14 +228,20 @@ export function matchesProductSearch(
         if (anyInName) return { matches: true, score: 55 };
     }
 
+const BROAD_SYNONYM_HYPERNYMS = new Set([
+    'ceja', 'cejas', 'pestana', 'pestanas', 'diseno de cejas',
+    'herramientas', 'accesorios', 'tratamientos', 'higiene',
+    'maquillaje', 'color', 'profesional', 'salon', 'estudio', 'distribuidor',
+]);
+
     // Synonym expansion match (only when query isn't a specific multi-word noun already narrowed)
     const expandedTerms = expandSearchTerms(rawQuery);
     let maxScore = 0;
     for (const term of expandedTerms) {
-        if (term === normQuery || SEARCH_STOPWORDS.has(term)) continue;
+        if (term === normQuery || SEARCH_STOPWORDS.has(term) || BROAD_SYNONYM_HYPERNYMS.has(term)) continue;
         if (haystackName.includes(term)) maxScore = Math.max(maxScore, 50);
         else if (haystackCategory.includes(term)) maxScore = Math.max(maxScore, 45);
-        else if (queryWords.length <= 1 && (haystackDesc.includes(term) || haystackBenefits.includes(term))) {
+        else if (queryWords.length <= 1 && term.length >= 5 && (haystackDesc.includes(term) || haystackBenefits.includes(term))) {
             maxScore = Math.max(maxScore, 30);
         }
     }
@@ -1324,8 +1330,8 @@ export const CATEGORY_HUB_CONFIGS: Record<CategorySeoHubConfig['slug'], Category
         badge: 'Línea Oficial J. Denis Cejas · Fabricante Mexicano desde 1998',
         h1Title: 'Productos Profesionales para Cejas J. Denis: Planchado, Laminado, Henna y Pigmentos',
         subtitle: 'Creadores del Planchado de Cejas en México. Todo el catálogo oficial J. Denis para diseño, fijación, laminado con cisteamina, rubor de henna y pigmentos de alta retención a precio de tienda y mayoreo.',
-        metaTitle: 'J. Denis Cejas: Laminado, Planchado, Henna y Pigmentos',
-        metaDescription: 'Catálogo oficial J. Denis Cejas: Kits de Planchado y Laminado con Cisteamina, Brow Henna, Pigmentos y Gel Fijador. Menudeo y mayoreo de fábrica.',
+        metaTitle: 'J. Denis Cejas: Laminado ($200), Henna y Pigmentos',
+        metaDescription: 'Catálogo oficial J. Denis Cejas directo de fábrica: Laminado con Cisteamina ($200), Pigmentos ($200), Gel Fijador ($60) y Brow Henna en México.',
         targetCategories: ['Diseño de Cejas y Microblading', 'Pigmentos y Brow Henna', 'Máscaras y Tratamientos', 'Diseño de Cejas', 'Brow Henna', 'Pigmentos'],
         searchKeywords: ['ceja', 'planchado', 'laminado', 'henna', 'pigmento'],
         featuredProductSlugs: ['laminado', 'chocolate-pigmento-para-cejas', 'brow-henna1', 'activador-de-henna', 'gel-reestructurante-para-diseno-de-cejas', 'tintura-topica-negro'],
@@ -1375,8 +1381,8 @@ export const CATEGORY_HUB_CONFIGS: Record<CategorySeoHubConfig['slug'], Category
         badge: 'Línea Oficial J. Denis Pestañas · Innovación Oftalmológica y Cosmética',
         h1Title: 'Productos para Pestañas J. Denis: Lash Lifting, Rizado Permanente, Extensiones y Adhesivos',
         subtitle: 'Catálogo completo de insumos profesionales para lashistas y cuidado diario: Kits de Lash Lifting con Cisteamina, Gel Ondulante Jade, Blísters de Extensiones, Adhesivos y Tratamientos con Queratina.',
-        metaTitle: 'J. Denis Pestañas: Lash Lifting, Rizado y Adhesivos',
-        metaDescription: 'Insumos profesionales J. Denis para pestañas: Lash Lifting Cisteamina, Rizado Jade, Extensiones, Adhesivos hipoalergénicos y Botox en México.',
+        metaTitle: 'J. Denis Pestañas: Rizado ($250), Lifting y Adhesivos',
+        metaDescription: 'Insumos J. Denis para pestañas directo de fábrica: Rizado Jade ($250), Lash Lifting ($385), Extensiones y Adhesivos ($60). Envíos a todo México.',
         targetCategories: ['Lash Lifting', 'Lash Curling y Botox', 'Extensiones y Pestañas', 'Adhesivos, Higiene y Preparadores', 'Máscaras y Tratamientos'],
         searchKeywords: ['pestaña', 'lash', 'ondulante', 'rizado', 'adhesivo', 'botox'],
         featuredProductSlugs: ['jade-rizado-de-pestanas-57cge', 'blue-lash-lifting-tvd65', 'gel-ondulante-blue', 'botox-para-cejas-y-pestanas', 'adhesivo-negro-pestanas-en-grupo'],
@@ -1426,8 +1432,8 @@ export const CATEGORY_HUB_CONFIGS: Record<CategorySeoHubConfig['slug'], Category
         badge: 'Especialidad Clínica J. Denis · Fórmula con Cisteamina',
         h1Title: 'Laminado de Cejas y Planchado Profesional J. Denis con Cisteamina',
         subtitle: 'Domina la técnica de Brow Lamination y Planchado de Cejas con la marca creadora del procedimiento en México. Fórmulas seguras de 3 pasos que alinean, dan volumen y nutren la ceja.',
-        metaTitle: 'Laminado de Cejas Cisteamina y Planchado | J. Denis',
-        metaDescription: 'Kit de Laminado y Planchado de Cejas J. Denis con Cisteamina (30 aplicaciones). Alinea cejas rebeldes sin daño. Menudeo y mayoreo en México.',
+        metaTitle: 'Laminado de Cejas Cisteamina ($200 MXN) | J. Denis',
+        metaDescription: 'Kits de Laminado y Planchado de Cejas J. Denis con Cisteamina desde $200 MXN (30 aplic.). Alinea cejas rebeldes sin daño. Menudeo y mayoreo MX.',
         targetCategories: ['Diseño de Cejas y Microblading', 'Máscaras y Tratamientos', 'Herramientas, Pinzas y Equipo'],
         searchKeywords: ['laminado', 'planchado', 'ceja', 'fijador', 'reestructurante', 'cisteamina'],
         featuredProductSlugs: ['laminado', 'laminado-cisteaminaest', 'gel-reestructurante-para-diseno-de-cejas', 'botox-para-cejas-y-pestanas', 'after-care'],
@@ -1458,6 +1464,10 @@ export const CATEGORY_HUB_CONFIGS: Record<CategorySeoHubConfig['slug'], Category
         b2bHighlight: 'Con un solo Kit de Laminado de Cejas J. Denis realizas hasta 30 servicios profesionales de alto margen en tu estudio o estética.',
         faqs: [
             {
+                question: '¿Cuál es el precio del Kit de Laminado de Cejas J. Denis?',
+                answer: 'El Kit de Laminado de Cejas J. Denis tiene un precio directo de fábrica desde $200 MXN (hasta 30 aplicaciones), el paquete de 3 kits cuesta $500 MXN y la presentación profesional Cisteamina Estabilizada $1,500 MXN.',
+            },
+            {
                 question: '¿Cuántos servicios rinde el Kit de Laminado de Cejas J. Denis?',
                 answer: 'Rinde aproximadamente 30 aplicaciones completas, convirtiéndolo en uno de los tratamientos más rentables para estudios de cejas y salones en México.',
             },
@@ -1473,8 +1483,8 @@ export const CATEGORY_HUB_CONFIGS: Record<CategorySeoHubConfig['slug'], Category
         badge: 'Sistema Evolución J. Denis · Sin Daño Capilar',
         h1Title: 'Lash Lifting J. Denis con Cisteamina: Kits, Monodosis, Pads y Adhesivos',
         subtitle: 'Elevación panorámica de pestañas naturales desde la raíz. Fórmulas frescas en sobres monodosis y kits profesionales con Cisteamina que cuidan la salud ocular y capilar.',
-        metaTitle: 'Kit Lash Lifting Cisteamina, Pads y Adhesivos | J. Denis',
-        metaDescription: 'Catálogo Lash Lifting J. Denis: Kits Evolución con Cisteamina, monodosis, pads anatómicos, adhesivo hidrosoluble y Botox. Menudeo y mayoreo MX.',
+        metaTitle: 'Kit Lash Lifting Cisteamina (Desde $385) | J. Denis',
+        metaDescription: 'Catálogo Lash Lifting J. Denis: Kit PRO ($385), Blue Lifting ($500), Cisteamina, Pads anatómicos y Botox ($650). Menudeo y mayoreo en México.',
         targetCategories: ['Lash Lifting', 'Lash Curling y Botox', 'Adhesivos, Higiene y Preparadores', 'Máscaras y Tratamientos', 'Herramientas, Pinzas y Equipo'],
         searchKeywords: ['lifting', 'cisteamina', 'ondulante', 'pad', 'botox', 'adhesivo'],
         featuredProductSlugs: ['lash-lifting', 'kit-lash-lifting-gold1', 'blue-lash-lifting-tvd65', 'jade-rizado-de-pestanas-57cge', 'gel-ondulante-blue', 'botox-para-cejas-y-pestanas', 'microbrush-10-pzas'],
@@ -1520,8 +1530,8 @@ export const CATEGORY_HUB_CONFIGS: Record<CategorySeoHubConfig['slug'], Category
         badge: 'Colorimetría Latina J. Denis · Rubor y Sombra para Cejas',
         h1Title: 'Brow Henna, Rubor para Cejas y Pigmentos Profesionales J. Denis',
         subtitle: 'La gama de tonos diseñada específicamente para fototipos latinos: Rubio, Castaño Claro, Castaño Medio (Chocolate), Castaño Oscuro, Dark Red y Negro sin oxidación rojiza indeseada.',
-        metaTitle: 'Brow Henna, Rubor y Pigmentos para Cejas | J. Denis México',
-        metaDescription: 'Compra Brow Henna, Rubor para Cejas, Tintura Tópica, Activador Orgánico y Pigmentos J. Denis. Tonos Chocolate, Castaño y Negro. Menudeo y mayoreo.',
+        metaTitle: 'Brow Henna y Pigmentos Cejas (Desde $200) | J. Denis',
+        metaDescription: 'Brow Henna ($1,200), Henna Directa ($370), Pigmentos con Keratina ($200) y Activador ($100) J. Denis. Sombra duradera sin virar a rojo en México.',
         targetCategories: ['Pigmentos y Brow Henna', 'Diseño de Cejas y Microblading', 'Brow Henna', 'Pigmentos'],
         searchKeywords: ['henna', 'pigmento', 'tintura', 'castaño', 'chocolate', 'activador', 'rubor'],
         featuredProductSlugs: ['brow-henna1', 'henna-directa', 'chocolate-pigmento-para-cejas', 'activador-de-henna', 'tintura-topica-negro', 'godete-de-cristal', 'mezclador-de-henna'],
