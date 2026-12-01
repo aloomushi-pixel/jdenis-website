@@ -574,6 +574,12 @@ const STATIC_ROUTES = [
         h1: 'Aviso de Privacidad — J. Denis',
         description: 'Aviso de privacidad oficial de J.J. Denis S.A. de C.V. para el tratamiento y protección de datos personales de clientes y distribuidores.',
     },
+    {
+        route: 'solicitar-factura',
+        title: 'Solicitar Factura CFDI 4.0 | J. Denis México',
+        h1: 'Portal Oficial de Autofacturación CFDI 4.0 — J. Denis México',
+        description: 'Portal oficial de autofacturación CFDI 4.0 para compras en J. Denis Cosméticos México. Ingresa tu folio de pedido y datos fiscales.',
+    },
 ];
 
 function buildRouteHtml(baseHtml, { title, description, canonical, ogType = 'website', image = `${BASE_URL}/hero-products.jpg`, jsonLd = [], noscriptHtml = '' }) {

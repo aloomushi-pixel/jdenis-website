@@ -1,4 +1,12 @@
+import { usePageMeta } from '../hooks/usePageMeta';
+
 export default function AvisoPrivacidad() {
+    usePageMeta({
+        title: 'Aviso de Privacidad | J. Denis México',
+        description: 'Aviso de privacidad oficial de J.J. Denis S.A. de C.V. para el tratamiento y protección de datos personales de clientes y distribuidores.',
+        canonical: 'https://jdenis.store/aviso-de-privacidad',
+    });
+
     return (
         <div className="bg-cream min-h-screen">
             {/* Hero */}

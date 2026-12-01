@@ -12,8 +12,8 @@ export default function RegistroDistribuidor() {
     const [step, setStep] = useState<Step>(1);
 
     usePageMeta({
-        title: 'Cosméticos por Mayoreo Directo de Fábrica México | Distribuidores J. Denis',
-        description: 'Conviértete en distribuidor autorizado J. Denis. Compra cosméticos para cejas y pestañas al mayoreo directo de fábrica en México con alta rentabilidad y envíos nacionales.',
+        title: 'Distribuidores y Cosméticos por Mayoreo | J. Denis Fábrica',
+        description: 'Compra cosméticos para cejas y pestañas al mayoreo directo de fábrica J. Denis. Precios de distribuidor para estéticas y academias en México.',
         canonical: 'https://jdenis.store/registro-distribuidor',
         type: 'website',
         jsonLd: [

@@ -1,8 +1,8 @@
 {
-  "commitSha": "3affc52 (3affc522583beec37b3ee771bf4d87c4d08fbe7e)",
-  "shortSha": "3affc52",
-  "fullSha": "3affc522583beec37b3ee771bf4d87c4d08fbe7e",
-  "commitMessage": "feat(seo,ux-v4.0.9): map 70 Google-indexed legacy Catalog v1 UUID routes to Catalog v2 canonicals & redirect stale UUIDs to /tienda",
-  "builtAt": "2026-12-01T16:10:32.053Z",
+  "commitSha": "a8df185 (a8df1850dc1e0bffb241a358e33e5bec614a99d6)",
+  "shortSha": "a8df185",
+  "fullSha": "a8df1850dc1e0bffb241a358e33e5bec614a99d6",
+  "commitMessage": "feat(seo,search-v4.0.10): filter broad hypernyms in internal search (Pigm) & add factory starting prices to all 5 SEO Hubs",
+  "builtAt": "2026-12-01T21:13:22.860Z",
   "environment": "production"
 }

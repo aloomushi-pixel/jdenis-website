@@ -12,6 +12,7 @@ import BillingTab from '../components/account/BillingTab';
 import ErrorBoundary from '../components/ErrorBoundary';
 import { useAuthStore } from '../store/authStore';
 import { useCartStore } from '../store/cartStore';
+import { usePageMeta } from '../hooks/usePageMeta';
 import {
     getClientOrders,
     getAvailableCoupons,
@@ -197,6 +198,12 @@ export default function MyAccountWrapper() {
 }
 
 function MyAccount() {
+    usePageMeta({
+        title: 'Mi Cuenta | J. Denis',
+        description: 'Gestiona tus pedidos, cotizaciones, direcciones y facturación en J. Denis Cosméticos.',
+        canonical: 'https://jdenis.store/mi-cuenta',
+        noindex: true,
+    });
     const { user, logout, isAuthenticated } = useAuthStore();
     const { addItem } = useCartStore();
     const [searchParams] = useSearchParams();
@@ -311,15 +318,18 @@ function MyAccount() {
     // ─── Not authenticated ───
     if (!isAuthenticated) {
         return (
-            <div className="min-h-screen bg-cream pt-32 flex items-center justify-center">
+            <div className="min-h-screen bg-cream py-16 flex items-center justify-center">
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-                    className="text-center bg-white rounded-3xl shadow-luxury p-12 max-w-md mx-4">
+                    className="text-center bg-white rounded-3xl shadow-luxury p-10 md:p-12 max-w-md mx-4">
                     <div className="w-20 h-20 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-6">
                         <svg className="w-10 h-10 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
                     </div>
                     <h2 className="font-sans text-2xl text-navy mb-2">Acceso Requerido</h2>
-                    <p className="text-charcoal-light mb-6">Inicia sesión para acceder a tu cuenta</p>
-                    <Link to="/login" className="btn btn-primary w-full">Iniciar Sesión</Link>
+                    <p className="text-charcoal-light mb-6">Inicia sesión o crea tu cuenta para consultar el historial de tus pedidos y recomprar en 1 clic.</p>
+                    <div className="space-y-3">
+                        <Link to="/login" className="btn btn-primary w-full min-h-[44px] flex items-center justify-center">Iniciar Sesión</Link>
+                        <Link to="/tienda" className="btn btn-ghost w-full min-h-[44px] flex items-center justify-center">← Volver a la Tienda</Link>
+                    </div>
                 </motion.div>
             </div>
         );

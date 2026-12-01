@@ -3,8 +3,15 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuthStore } from '../store/authStore';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function ResetPassword() {
+    usePageMeta({
+        title: 'Restablecer Contraseña | J. Denis',
+        description: 'Actualiza de forma segura la contraseña de tu cuenta en J. Denis Cosméticos.',
+        canonical: 'https://jdenis.store/restablecer-contrasena',
+        noindex: true,
+    });
     const navigate = useNavigate();
     const { updatePassword } = useAuthStore();
     const [loading, setLoading] = useState(false);

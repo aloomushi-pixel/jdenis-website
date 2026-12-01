@@ -1,21 +1,32 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 type FormMode = 'login' | 'register' | 'forgot';
 
 export default function Login() {
+    usePageMeta({
+        title: 'Iniciar Sesión | J. Denis',
+        description: 'Accede a tu cuenta de cliente o distribuidor en J. Denis Cosméticos México.',
+        canonical: 'https://jdenis.store/login',
+        noindex: true,
+    });
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
     const { login, register, resetPassword } = useAuthStore();
-    const [mode, setMode] = useState<FormMode>('login');
+    const initialMode = searchParams.get('mode');
+    const [mode, setMode] = useState<FormMode>(
+        initialMode === 'register' || initialMode === 'forgot' ? initialMode : 'login'
+    );
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [successMsg, setSuccessMsg] = useState('');
     const [showPassword, setShowPassword] = useState(false);
 
     const [formData, setFormData] = useState({
-        email: '',
+        email: searchParams.get('email') || '',
         password: '',
         fullName: '',
         phone: '',

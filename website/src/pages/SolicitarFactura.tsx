@@ -3,8 +3,15 @@ import { Building2, FileText, MapPin, Mail, Hash, CheckCircle2 } from 'lucide-re
 import { supabase } from '../lib/supabase';
 import { useSearchParams } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function SolicitarFactura() {
+  usePageMeta({
+    title: 'Solicitar Factura CFDI 4.0 | J. Denis México',
+    description: 'Portal oficial de autofacturación CFDI 4.0 para compras en J. Denis Cosméticos México. Ingresa tu folio de pedido y datos fiscales.',
+    canonical: 'https://jdenis.store/solicitar-factura',
+  });
+
   const [formData, setFormData] = useState({
     businessName: '',
     rfc: '',
@@ -24,8 +31,14 @@ export default function SolicitarFactura() {
 
   useEffect(() => {
     const orderId = searchParams.get('order');
-    if (orderId) {
-      setFormData(prev => ({ ...prev, ticketNumber: orderId.slice(0, 8).toUpperCase() })); // Assuming ticket number is short ID or user will put full ID
+    const folio = searchParams.get('folio');
+    const emailParam = searchParams.get('email');
+    if (folio || orderId || emailParam) {
+      setFormData(prev => ({
+        ...prev,
+        ticketNumber: folio || (orderId ? orderId.slice(0, 8).toUpperCase() : prev.ticketNumber),
+        email: emailParam || prev.email,
+      }));
     }
 
     if (user?.id) {

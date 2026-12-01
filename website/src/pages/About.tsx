@@ -4,8 +4,8 @@ import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function About() {
     usePageMeta({
-        title: 'J. Denis Lindavista CDMX | Nuestra Historia, Tienda Oficial y Academia',
-        description: 'Conoce la historia y sede de J. Denis en Lindavista CDMX (Av. Montevideo #136). Fundada en 1998 por la Maestra Gabriela Elizalde, pioneros y fabricantes de laminado de cejas, lash lifting, henna y cosméticos profesionales en México.',
+        title: 'J. Denis Lindavista CDMX | Fábrica y Tienda Oficial',
+        description: 'Historia de J. Denis y la Mtra. Gabriela Elizalde en Av. Montevideo 136, Lindavista, CDMX. Fabricante mexicano de cejas y pestañas desde 1998.',
         canonical: 'https://jdenis.store/nosotros',
         jsonLd: [
             {

@@ -1,9 +1,11 @@
-import { useEffect } from 'react';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function PoliticaDevoluciones() {
-    useEffect(() => {
-        document.title = 'Política de Cambios y Devoluciones | J. Denis México';
-    }, []);
+    usePageMeta({
+        title: 'Política de Cambios y Devoluciones | J. Denis México',
+        description: 'Lineamientos generales de atención, revisión de pedidos, cambios y devoluciones para compras realizadas en los canales oficiales de J. Denis México.',
+        canonical: 'https://jdenis.store/politica-de-devoluciones',
+    });
 
     return (
         <div className="bg-cream min-h-screen">

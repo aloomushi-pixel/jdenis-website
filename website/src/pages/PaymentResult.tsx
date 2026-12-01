@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useCartStore } from '../store/cartStore';
+import { useAuthStore } from '../store/authStore';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { getWebsiteOrderSummary, incrementCouponUsage, markCartConverted, type WebsiteOrder, type WebsiteOrderItem } from '../lib/supabase';
 import { trackEvent } from '../utils/telemetry';
@@ -15,6 +16,7 @@ export default function PaymentResult() {
     });
     const [searchParams] = useSearchParams();
     const { clearCart, appliedCoupon, total, itemCount } = useCartStore();
+    const { isAuthenticated, user } = useAuthStore();
     const hasIncremented = useRef(false);
     const hasTrackedResult = useRef(false);
     const [orderData, setOrderData] = useState<WebsiteOrder | null>(null);
@@ -39,21 +41,35 @@ export default function PaymentResult() {
     useEffect(() => {
         if (!hasTrackedResult.current && status !== 'unknown') {
             hasTrackedResult.current = true;
-            if (status === 'approved' || status === 'order_created') {
-                trackEvent('purchase_complete', 'ecommerce', {
-                    payment_id: paymentId || orderId,
-                    external_reference: externalRef,
-                    status,
-                    payment_method: methodParam || 'mercadopago',
-                    cart_total: total(),
-                    items_count: itemCount(),
-                });
-            } else if (status === 'rejected') {
-                trackEvent('payment_error', 'ecommerce', {
-                    payment_id: paymentId,
-                    external_reference: externalRef,
-                    status: 'rejected_by_gateway',
-                });
+            const dedupeId = orderId || externalRef || paymentId || status;
+            const dedupeKey = `jdenis_tracked_order_${dedupeId}_${status}`;
+            let alreadyTracked = false;
+            try {
+                alreadyTracked = window.sessionStorage?.getItem(dedupeKey) === '1';
+                if (!alreadyTracked) {
+                    window.sessionStorage?.setItem(dedupeKey, '1');
+                }
+            } catch {
+                // Ignore restricted WebView storage errors
+            }
+
+            if (!alreadyTracked) {
+                if (status === 'approved' || status === 'order_created') {
+                    trackEvent('purchase_complete', 'ecommerce', {
+                        payment_id: paymentId || orderId,
+                        external_reference: externalRef,
+                        status,
+                        payment_method: methodParam || 'mercadopago',
+                        cart_total: total(),
+                        items_count: itemCount(),
+                    });
+                } else if (status === 'rejected') {
+                    trackEvent('payment_error', 'ecommerce', {
+                        payment_id: paymentId,
+                        external_reference: externalRef,
+                        status: 'rejected_by_gateway',
+                    });
+                }
             }
         }
 
@@ -63,16 +79,13 @@ export default function PaymentResult() {
                 incrementCouponUsage(appliedCoupon.id).catch(console.error);
             }
 
-            import('../store/authStore').then(({ useAuthStore }) => {
-                const user = useAuthStore.getState().user;
-                if (user?.email) {
-                    markCartConverted(user.email).catch(console.error);
-                }
-            });
+            if (user?.email) {
+                markCartConverted(user.email).catch(console.error);
+            }
 
             clearCart();
         }
-    }, [status, clearCart, appliedCoupon, paymentId, orderId, externalRef, methodParam, total, itemCount]);
+    }, [status, clearCart, appliedCoupon, paymentId, orderId, externalRef, methodParam, total, itemCount, user]);
 
     const activeFolio = orderData?.order_number || externalRef || (orderId ? orderId.slice(0, 8).toUpperCase() : '');
     const activeMethod = orderData?.payment_method || methodParam || 'mercadopago';
@@ -253,19 +266,32 @@ export default function PaymentResult() {
 
                     {(status === 'approved' || status === 'order_created') && (
                         <>
-                            <Link to="/mi-cuenta" className="btn btn-primary w-full">
-                                Ver Mis Pedidos y Recompra en 1 Clic
-                            </Link>
+                            {isAuthenticated ? (
+                                <Link to="/mi-cuenta" className="btn btn-primary w-full min-h-[44px] flex items-center justify-center">
+                                    Ver Mis Pedidos y Recompra en 1 Clic
+                                </Link>
+                            ) : (
+                                <Link
+                                    to={`/login?mode=register${orderData?.buyer_info?.email ? `&email=${encodeURIComponent(orderData.buyer_info.email)}` : ''}`}
+                                    className="btn btn-primary w-full min-h-[44px] flex items-center justify-center"
+                                >
+                                    Crear Cuenta para Rastrear mis Pedidos
+                                </Link>
+                            )}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                                 <Link
-                                    to="/solicitar-factura"
-                                    className="py-3 px-4 rounded-xl border border-kraft/30 bg-cream/60 text-xs font-semibold text-forest hover:border-gold transition-colors"
+                                    to={`/solicitar-factura?${new URLSearchParams({
+                                        ...(orderId ? { order: orderId } : {}),
+                                        ...(activeFolio ? { folio: activeFolio } : {}),
+                                        ...(orderData?.buyer_info?.email ? { email: orderData.buyer_info.email } : {}),
+                                    }).toString()}`}
+                                    className="min-h-[44px] py-3 px-4 rounded-xl border border-kraft/30 bg-cream/60 text-xs font-semibold text-forest hover:border-gold transition-colors flex items-center justify-center"
                                 >
                                     🧾 Solicitar Factura CFDI
                                 </Link>
                                 <Link
                                     to="/registro-distribuidor"
-                                    className="py-3 px-4 rounded-xl border border-gold/40 bg-gold/10 text-xs font-semibold text-navy hover:bg-gold/20 transition-colors"
+                                    className="min-h-[44px] py-3 px-4 rounded-xl border border-gold/40 bg-gold/10 text-xs font-semibold text-navy hover:bg-gold/20 transition-colors flex items-center justify-center"
                                 >
                                     👑 Programa Distribuidores
                                 </Link>
