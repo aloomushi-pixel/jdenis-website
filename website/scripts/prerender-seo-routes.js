@@ -225,6 +225,22 @@ const PRODUCT_OVERRIDES = {
         title: 'Paquete 3 Kits Laminado de Cejas ($500 MXN) | J. Denis',
         description: 'Paquete de 3 Kits de Laminado de Cejas J. Denis ($500 MXN, hasta 90 aplicaciones). Precio especial para estudios y especialistas en México.',
     },
+    'sobresaliste': {
+        title: 'Cisteamina en Sobres Lifting Coreano ($550) | J. Denis',
+        description: 'Kit Cisteamina Estabilizada 6.ª Gen. J. Denis ($550 MXN, 15 sobres): Paso 1 Lift, Paso 2 Fix y Paso 3 Botox para Lifting Coreano y Laminado en MX.',
+    },
+    'sticker-reutilizable-parpado': {
+        title: 'Protector Plano Silicón Lifting Coreano ($50) | J. Denis',
+        description: 'Protector Plano de Silicón Reutilizable J. Denis ($50 MXN, 1 par) para párpado inferior en Lifting Coreano, Lash Lifting y Extensiones. Envíos MX.',
+    },
+    'arco-para-diseno-de-cejas': {
+        title: 'Arco para Diseño y Mapeo de Cejas ($315 MXN) | J. Denis',
+        description: 'Arco con nivel para diseño y visagismo de cejas J. Denis ($315 MXN). Incluye rollo de hilo de 18 m y cojines entintadores. Envío a todo México.',
+    },
+    'aguami': {
+        title: 'Agua Micelar Desmaquillante Ojos y Cejas ($75) | J. Denis',
+        description: 'Agua Desmaquillante Micelar J. Denis ($75 MXN): limpia maquillaje, grasa e impurezas en rostro, cejas y pestañas sin frotar. Venta en todo México.',
+    },
 };
 
 const LEGACY_SLUG_TO_CANONICAL = {

@@ -198,7 +198,7 @@ export function getNewsletterTemplate(title: string, headline: string, bodyText:
     <div style="${BASE_STYLES} padding: 40px 20px;">
         <div style="${CONTAINER_STYLES} border-top: 6px solid #18898F;">
             <div style="padding: 32px 32px 16px 32px; text-align: left;">
-                <h1 style="color: #000F21; margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 1px;">J. DENIS <span style="color: #18898F; font-weight: 400;">/ BOLETÍN ESPACIAL</span></h1>
+                <h1 style="color: #000F21; margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 1px;">J. DENIS <span style="color: #18898F; font-weight: 400;">/ BOLETÍN ESPECIAL</span></h1>
             </div>
             
             <div style="padding: 0 32px 24px 32px; text-align: left;">

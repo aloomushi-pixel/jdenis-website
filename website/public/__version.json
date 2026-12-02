@@ -1,8 +1,8 @@
 {
-  "commitSha": "5b5a6ad (5b5a6aded1ed3919540ee238a27ee1cc6205490f)",
-  "shortSha": "5b5a6ad",
-  "fullSha": "5b5a6aded1ed3919540ee238a27ee1cc6205490f",
-  "commitMessage": "feat(ux,seo): v4.0.11 guest post-purchase flow, purchase_complete dedupe & route meta parity",
-  "builtAt": "2026-12-02T02:11:44.118Z",
+  "commitSha": "1c04046 (1c04046aab6ba2b3198a1c3661221e01ad329764)",
+  "shortSha": "1c04046",
+  "fullSha": "1c04046aab6ba2b3198a1c3661221e01ad329764",
+  "commitMessage": "chore(prompts,v4.2): Day-1 meta-prompt-auditor empirical refinement & Master Prompt v4.2 backup",
+  "builtAt": "2026-12-02T16:11:13.193Z",
   "environment": "production"
 }

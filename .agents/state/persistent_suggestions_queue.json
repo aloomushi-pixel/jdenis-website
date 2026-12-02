@@ -2,8 +2,10 @@
   "project": "J. Denis Cosméticos",
   "domain": "https://jdenis.store",
   "standard": "v4.0",
-  "updated_at": "2026-11-13T20:58:00.000Z",
-  "processed_feedback_event_ids": [],
+  "updated_at": "2026-11-22T03:01:22.168Z",
+  "processed_feedback_event_ids": [
+    "c13d189c-f6f4-42b2-8842-2e8dae1aa99d"
+  ],
   "items": [
     {
       "id": "JDENIS-N3-001",
@@ -16,6 +18,20 @@
       "target_layer": "public/google-merchant-feed.xml · Google Merchant Center",
       "technical_proposal": "El feed XML con 240 SKUs activos ya se autogenera en cada build (https://jdenis.store/google-merchant-feed.xml). Requiere autorización/alta en cuenta oficial Google Merchant Center de J. Denis para activar fichas orgánicas gratuitas de Google Shopping sin activar campañas pagadas.",
       "user_decision": null
+    },
+    {
+      "id": "JDENIS-UX-002",
+      "created_at": "2026-11-18T01:08:18.056594+00:00",
+      "source_role": "ADMIN",
+      "governance_group": "GRUPO_A",
+      "level": "NIVEL_1_2",
+      "status": "RESUELTO_EN_LOOP",
+      "resolved_at": "2026-12-02T16:10:00.000Z",
+      "resolved_in_cycle": 74,
+      "title": "ayudame a optimizar este gestor de email",
+      "target_layer": "/admin/emails (operacion)",
+      "technical_proposal": "Resuelto en Ciclo #74 (v4.0.13): autocompletado 1-clic con productos del Catálogo v2, envío de prueba previo al correo del admin, plantillas rápidas 1-a-1 (SPEI, FedEx, CFDI 4.0, B2B) + carga de compradores invitados de website_orders, toggle de vista previa Escritorio/Móvil 375px y buscador/reutilización en Historial.",
+      "user_decision": "PRECONSENTIDO_GRUPO_A"
     }
   ]
 }

@@ -980,6 +980,40 @@ export const GSC_PRODUCT_SEO_OVERRIDES: Record<string, ProductGscSeoOverride> = 
         metaDescription: 'Paquete de 3 Kits de Laminado de Cejas J. Denis ($500 MXN, hasta 90 aplicaciones). Precio especial para estudios y especialistas en México.',
         extraFaqs: [],
     },
+    'sobresaliste': {
+        metaTitle: 'Cisteamina en Sobres Lifting Coreano ($550) | J. Denis',
+        metaDescription: 'Kit Cisteamina Estabilizada 6.ª Gen. J. Denis ($550 MXN, 15 sobres): Paso 1 Lift, Paso 2 Fix y Paso 3 Botox para Lifting Coreano y Laminado en MX.',
+        extraFaqs: [
+            {
+                question: '¿Qué incluye el sistema Cisteamina en Sobres de 6.ª Generación J. Denis?',
+                answer: 'Incluye 15 sobres individuales de 3 g (45 g en total): 5 sobres de Paso 1 Lift Lotion con cisteamina estabilizada, 5 sobres de Paso 2 Fix Lotion y 5 sobres de Paso 3 Botox Nourishing.',
+            },
+            {
+                question: '¿Es compatible con la técnica de Lifting Coreano y Laminado de Cejas?',
+                answer: 'Sí, su fórmula de 6.ª generación con cisteamina estabilizada está diseñada específicamente para protocolos profesionales tanto de Lifting Coreano de pestañas como de Laminado de Cejas sin dañar la estructura del vello.',
+            },
+        ],
+    },
+    'sticker-reutilizable-parpado': {
+        metaTitle: 'Protector Plano Silicón Lifting Coreano ($50) | J. Denis',
+        metaDescription: 'Protector Plano de Silicón Reutilizable J. Denis ($50 MXN, 1 par) para párpado inferior en Lifting Coreano, Lash Lifting y Extensiones. Envíos MX.',
+        extraFaqs: [
+            {
+                question: '¿El Protector Plano para Lifting Coreano J. Denis es reutilizable?',
+                answer: 'Sí, está fabricado en silicón suave y resistente de grado profesional que no se desliza, fácil de lavar e higienizar para múltiples servicios de lash lifting, brow lifting y extensiones.',
+            },
+        ],
+    },
+    'arco-para-diseno-de-cejas': {
+        metaTitle: 'Arco para Diseño y Mapeo de Cejas ($315 MXN) | J. Denis',
+        metaDescription: 'Arco con nivel para diseño y visagismo de cejas J. Denis ($315 MXN). Incluye rollo de hilo de 18 m y cojines entintadores. Envío a todo México.',
+        extraFaqs: [],
+    },
+    'aguami': {
+        metaTitle: 'Agua Micelar Desmaquillante Ojos y Cejas ($75) | J. Denis',
+        metaDescription: 'Agua Desmaquillante Micelar J. Denis ($75 MXN): limpia maquillaje, grasa e impurezas en rostro, cejas y pestañas sin frotar. Venta en todo México.',
+        extraFaqs: [],
+    },
 };
 
 /**
