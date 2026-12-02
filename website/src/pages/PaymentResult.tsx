@@ -45,8 +45,11 @@ export default function PaymentResult() {
             const dedupeKey = `jdenis_tracked_order_${dedupeId}_${status}`;
             let alreadyTracked = false;
             try {
-                alreadyTracked = window.sessionStorage?.getItem(dedupeKey) === '1';
+                alreadyTracked =
+                    window.localStorage?.getItem(dedupeKey) === '1' ||
+                    window.sessionStorage?.getItem(dedupeKey) === '1';
                 if (!alreadyTracked) {
+                    window.localStorage?.setItem(dedupeKey, '1');
                     window.sessionStorage?.setItem(dedupeKey, '1');
                 }
             } catch {

@@ -1,8 +1,8 @@
 {
-  "commitSha": "a8df185 (a8df1850dc1e0bffb241a358e33e5bec614a99d6)",
-  "shortSha": "a8df185",
-  "fullSha": "a8df1850dc1e0bffb241a358e33e5bec614a99d6",
-  "commitMessage": "feat(seo,search-v4.0.10): filter broad hypernyms in internal search (Pigm) & add factory starting prices to all 5 SEO Hubs",
-  "builtAt": "2026-12-01T21:13:22.860Z",
+  "commitSha": "5b5a6ad (5b5a6aded1ed3919540ee238a27ee1cc6205490f)",
+  "shortSha": "5b5a6ad",
+  "fullSha": "5b5a6aded1ed3919540ee238a27ee1cc6205490f",
+  "commitMessage": "feat(ux,seo): v4.0.11 guest post-purchase flow, purchase_complete dedupe & route meta parity",
+  "builtAt": "2026-12-02T02:11:44.118Z",
   "environment": "production"
 }

@@ -1,15 +1,76 @@
 import { motion } from 'framer-motion';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { buildOrganizationSchema } from '../utils/seoData';
+import { trackEvent } from '../utils/telemetry';
 import { Upload, X, CheckCircle2, ChevronRight, ChevronLeft, Building2, User, FileImage, ClipboardList } from 'lucide-react';
 
 type Step = 1 | 2 | 3 | 4 | 5;
 
+const DRAFT_STORAGE_KEY = 'jdenis_distributor_draft_v1';
+
+const DEFAULT_FORM_DATA = {
+    // Paso 1: Datos Generales
+    businessName: '',
+    fullName: '',
+    nationality: '',
+    establishmentType: '',
+    managerName: '',
+
+    // Paso 2: Dirección y Contacto
+    street: '',
+    exteriorNumber: '',
+    interiorNumber: '',
+    betweenStreets: '',
+    neighborhood: '',
+    city: '',
+    zipCode: '',
+    businessPhone: '',
+    whatsapp: '',
+    addressReferences: '',
+    workingHours: '',
+    municipality: '',
+    state: '',
+    phone: '', // Teléfono de cliente
+    email: '',
+    socialMedia: '',
+
+    // Paso 3: Detalles de Distribución y Archivos
+    howDidYouHear: [] as string[],
+    hasExperience: '',
+    interests: [] as string[],
+    message: '',
+    shareDataConsent: false,
+};
+
+function loadDistributorDraft(): { step: Step; formData: typeof DEFAULT_FORM_DATA } {
+    try {
+        const raw = window.localStorage?.getItem(DRAFT_STORAGE_KEY);
+        if (!raw) return { step: 1, formData: DEFAULT_FORM_DATA };
+        const parsed = JSON.parse(raw);
+        const savedStep = Number(parsed?.step);
+        const validStep: Step = savedStep >= 1 && savedStep <= 4 ? (savedStep as Step) : 1;
+        const savedForm = parsed?.formData && typeof parsed.formData === 'object' ? parsed.formData : {};
+        return {
+            step: validStep,
+            formData: {
+                ...DEFAULT_FORM_DATA,
+                ...savedForm,
+                howDidYouHear: Array.isArray(savedForm.howDidYouHear) ? savedForm.howDidYouHear : [],
+                interests: Array.isArray(savedForm.interests) ? savedForm.interests : [],
+                shareDataConsent: Boolean(savedForm.shareDataConsent),
+            },
+        };
+    } catch {
+        return { step: 1, formData: DEFAULT_FORM_DATA };
+    }
+}
+
 export default function RegistroDistribuidor() {
-    const [step, setStep] = useState<Step>(1);
+    const [initialDraft] = useState(loadDistributorDraft);
+    const [step, setStep] = useState<Step>(initialDraft.step);
 
     usePageMeta({
         title: 'Distribuidores y Cosméticos por Mayoreo | J. Denis Fábrica',
@@ -43,39 +104,7 @@ export default function RegistroDistribuidor() {
         ]
     });
 
-    const [formData, setFormData] = useState({
-        // Paso 1: Datos Generales
-        businessName: '',
-        fullName: '',
-        nationality: '',
-        establishmentType: '',
-        managerName: '',
-        
-        // Paso 2: Dirección y Contacto
-        street: '',
-        exteriorNumber: '',
-        interiorNumber: '',
-        betweenStreets: '',
-        neighborhood: '',
-        city: '',
-        zipCode: '',
-        businessPhone: '',
-        whatsapp: '',
-        addressReferences: '',
-        workingHours: '',
-        municipality: '',
-        state: '',
-        phone: '', // Teléfono de cliente
-        email: '',
-        socialMedia: '',
-        
-        // Paso 3: Detalles de Distribución y Archivos
-        howDidYouHear: [] as string[],
-        hasExperience: '',
-        interests: [] as string[],
-        message: '',
-        shareDataConsent: false
-    });
+    const [formData, setFormData] = useState(initialDraft.formData);
 
     const [files, setFiles] = useState<{
         idCard: File | null;
@@ -88,6 +117,32 @@ export default function RegistroDistribuidor() {
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
     const [error, setError] = useState('');
+
+    useEffect(() => {
+        if (success) return;
+        try {
+            window.localStorage?.setItem(
+                DRAFT_STORAGE_KEY,
+                JSON.stringify({ step: step <= 4 ? step : 1, formData })
+            );
+        } catch {
+            // Ignore storage quota / WebView restrictions
+        }
+    }, [step, formData, success]);
+
+    const buildWholesaleWhatsAppUrl = () => {
+        const lines = [
+            'Hola J. Denis, deseo registrarme como *Distribuidor Mayorista* en jdenis.store:',
+            formData.fullName ? `👤 *Nombre:* ${formData.fullName}` : '',
+            formData.businessName ? `🏪 *Negocio:* ${formData.businessName} (${formData.establishmentType || 'Por definir'})` : '',
+            formData.city || formData.state ? `📍 *Ubicación:* ${[formData.city, formData.state].filter(Boolean).join(', ')}` : '',
+            formData.phone || formData.whatsapp ? `📱 *Tel/WhatsApp:* ${formData.whatsapp || formData.phone}` : '',
+            formData.email ? `📧 *Correo:* ${formData.email}` : '',
+            formData.interests.length > 0 ? `✨ *Interés:* ${formData.interests.join(', ')}` : '',
+            'Quedo atento(a) para compartir mi INE y fotografías de mi establecimiento por este medio.',
+        ].filter(Boolean).join('\n');
+        return `https://wa.me/525565116087?text=${encodeURIComponent(lines)}`;
+    };
 
     const handleNextStep = () => {
         // Validación básica por paso
@@ -256,6 +311,16 @@ export default function RegistroDistribuidor() {
                 console.error("Error al disparar notificación de correo:", emailErr);
             }
 
+            try {
+                window.localStorage?.removeItem(DRAFT_STORAGE_KEY);
+            } catch {
+                // Ignore storage errors
+            }
+            trackEvent('wholesale_application_submitted', 'ecommerce', {
+                city: formData.city,
+                state: formData.state,
+                establishment_type: formData.establishmentType,
+            });
             setSuccess(true);
             setStep(5);
         } catch (err: unknown) {
@@ -277,7 +342,7 @@ export default function RegistroDistribuidor() {
     };
 
     const establishmentTypes = ['Academia', 'Establecimiento', 'Otro'];
-    const hearSources = ['Eventos', 'Cursos', 'Talleres', 'Tiendas', 'Folletos', 'Academia', 'Revistas', 'Internet'];
+    const hearSources = ['Eventos', 'Cursos', 'Talleres', 'Tiendas', 'Folletos', 'Academia', 'Revistas', 'Internet', 'Redes Sociales', 'Inteligencia Artificial'];
 
     if (success && step === 5) {
         return (
@@ -381,22 +446,22 @@ export default function RegistroDistribuidor() {
                                     <div className="grid md:grid-cols-2 gap-6">
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Nombre completo del cliente *</label>
-                                            <input type="text" required value={formData.fullName} onChange={e => setFormData({...formData, fullName: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                            <input type="text" required value={formData.fullName} onChange={e => setFormData({...formData, fullName: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                         </div>
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Nacionalidad *</label>
-                                            <input type="text" required value={formData.nationality} onChange={e => setFormData({...formData, nationality: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                            <input type="text" required value={formData.nationality} onChange={e => setFormData({...formData, nationality: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                         </div>
                                     </div>
 
                                     <div className="grid md:grid-cols-2 gap-6">
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Nombre de su local o comercio *</label>
-                                            <input type="text" required value={formData.businessName} onChange={e => setFormData({...formData, businessName: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                            <input type="text" required value={formData.businessName} onChange={e => setFormData({...formData, businessName: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                         </div>
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Tipo de establecimiento *</label>
-                                            <select required value={formData.establishmentType} onChange={e => setFormData({...formData, establishmentType: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold">
+                                            <select required value={formData.establishmentType} onChange={e => setFormData({...formData, establishmentType: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold">
                                                 <option value="">Selecciona...</option>
                                                 {establishmentTypes.map(t => <option key={t} value={t}>{t}</option>)}
                                             </select>
@@ -405,7 +470,7 @@ export default function RegistroDistribuidor() {
 
                                     <div>
                                         <label className="block text-sm font-medium text-gray-700 mb-1">Nombre de la persona encargada de hacer pedidos *</label>
-                                        <input type="text" required value={formData.managerName} onChange={e => setFormData({...formData, managerName: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                        <input type="text" required value={formData.managerName} onChange={e => setFormData({...formData, managerName: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                     </div>
                                 </motion.div>
                             )}
@@ -423,70 +488,70 @@ export default function RegistroDistribuidor() {
                                     <div className="grid md:grid-cols-3 gap-6">
                                         <div className="md:col-span-2">
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Calle *</label>
-                                            <input type="text" required value={formData.street} onChange={e => setFormData({...formData, street: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                            <input type="text" required value={formData.street} onChange={e => setFormData({...formData, street: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                         </div>
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Número exterior *</label>
-                                            <input type="text" required value={formData.exteriorNumber} onChange={e => setFormData({...formData, exteriorNumber: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                            <input type="text" required value={formData.exteriorNumber} onChange={e => setFormData({...formData, exteriorNumber: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                         </div>
                                     </div>
 
                                     <div className="grid md:grid-cols-3 gap-6">
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Número interior</label>
-                                            <input type="text" value={formData.interiorNumber} onChange={e => setFormData({...formData, interiorNumber: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                            <input type="text" value={formData.interiorNumber} onChange={e => setFormData({...formData, interiorNumber: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                         </div>
                                         <div className="md:col-span-2">
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Entre qué calles está</label>
-                                            <input type="text" value={formData.betweenStreets} onChange={e => setFormData({...formData, betweenStreets: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                            <input type="text" value={formData.betweenStreets} onChange={e => setFormData({...formData, betweenStreets: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                         </div>
                                     </div>
 
                                     <div className="grid md:grid-cols-3 gap-6">
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Colonia *</label>
-                                            <input type="text" required value={formData.neighborhood} onChange={e => setFormData({...formData, neighborhood: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                            <input type="text" required value={formData.neighborhood} onChange={e => setFormData({...formData, neighborhood: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                         </div>
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Código Postal *</label>
-                                            <input type="text" required value={formData.zipCode} onChange={e => setFormData({...formData, zipCode: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                            <input type="text" required value={formData.zipCode} onChange={e => setFormData({...formData, zipCode: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                         </div>
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Ciudad *</label>
-                                            <input type="text" required value={formData.city} onChange={e => setFormData({...formData, city: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                            <input type="text" required value={formData.city} onChange={e => setFormData({...formData, city: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                         </div>
                                     </div>
 
                                     <div className="grid md:grid-cols-2 gap-6">
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Alcaldía / Municipio *</label>
-                                            <input type="text" required value={formData.municipality} onChange={e => setFormData({...formData, municipality: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                            <input type="text" required value={formData.municipality} onChange={e => setFormData({...formData, municipality: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                         </div>
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Estado *</label>
-                                            <input type="text" required value={formData.state} onChange={e => setFormData({...formData, state: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                            <input type="text" required value={formData.state} onChange={e => setFormData({...formData, state: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                         </div>
                                     </div>
 
                                     <div className="grid md:grid-cols-2 gap-6">
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Teléfono del establecimiento *</label>
-                                            <input type="tel" required value={formData.businessPhone} onChange={e => setFormData({...formData, businessPhone: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                            <input type="tel" required value={formData.businessPhone} onChange={e => setFormData({...formData, businessPhone: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                         </div>
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">WhatsApp del negocio</label>
-                                            <input type="tel" value={formData.whatsapp} onChange={e => setFormData({...formData, whatsapp: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                            <input type="tel" value={formData.whatsapp} onChange={e => setFormData({...formData, whatsapp: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                         </div>
                                     </div>
 
                                     <div className="grid md:grid-cols-2 gap-6">
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Días y horario laborable del local *</label>
-                                            <input type="text" required value={formData.workingHours} onChange={e => setFormData({...formData, workingHours: e.target.value})} placeholder="Lunes a Sábado 9am - 6pm" className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                            <input type="text" required value={formData.workingHours} onChange={e => setFormData({...formData, workingHours: e.target.value})} placeholder="Lunes a Sábado 9am - 6pm" className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                         </div>
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Referencias adicionales a la dirección</label>
-                                            <input type="text" value={formData.addressReferences} onChange={e => setFormData({...formData, addressReferences: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                            <input type="text" value={formData.addressReferences} onChange={e => setFormData({...formData, addressReferences: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                         </div>
                                     </div>
 
@@ -495,15 +560,15 @@ export default function RegistroDistribuidor() {
                                         <div className="grid md:grid-cols-2 gap-6">
                                             <div>
                                                 <label className="block text-sm font-medium text-gray-700 mb-1">Teléfono Móvil (Celular) *</label>
-                                                <input type="tel" required value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                                <input type="tel" required value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                             </div>
                                             <div>
                                                 <label className="block text-sm font-medium text-gray-700 mb-1">Correo electrónico *</label>
-                                                <input type="email" required value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                                <input type="email" required value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                             </div>
                                             <div className="md:col-span-2">
                                                 <label className="block text-sm font-medium text-gray-700 mb-1">Página Web, Facebook, Instagram (Links)</label>
-                                                <input type="text" value={formData.socialMedia} onChange={e => setFormData({...formData, socialMedia: e.target.value})} placeholder="@tucuenta, www.tusitio.com" className="w-full px-4 py-2 bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
+                                                <input type="text" value={formData.socialMedia} onChange={e => setFormData({...formData, socialMedia: e.target.value})} placeholder="@tucuenta, www.tusitio.com" className="w-full px-4 py-3 min-h-[44px] bg-white text-charcoal placeholder:text-charcoal/40 border border-gray-300 rounded-lg focus:ring-gold focus:border-gold" />
                                             </div>
                                         </div>
                                     </div>
@@ -533,7 +598,7 @@ export default function RegistroDistribuidor() {
                                                             type="button"
                                                             aria-pressed={selected}
                                                             onClick={() => handleCheckboxArrayChange('howDidYouHear', source)}
-                                                            className={`px-4 py-2 rounded-full border cursor-pointer text-sm transition-colors ${selected ? 'bg-forest text-white border-forest font-semibold shadow-sm' : 'bg-white text-gray-700 border-gray-300 hover:border-forest'}`}
+                                                            className={`min-h-[44px] px-4 py-2.5 inline-flex items-center justify-center rounded-full border cursor-pointer text-sm transition-colors ${selected ? 'bg-forest text-white border-forest font-semibold shadow-sm' : 'bg-white text-gray-700 border-gray-300 hover:border-forest'}`}
                                                         >
                                                             {selected ? `✓ ${source}` : source}
                                                         </button>
@@ -544,13 +609,13 @@ export default function RegistroDistribuidor() {
 
                                         <div>
                                             <label className="block text-sm font-bold text-gray-900 mb-3">¿Tienes experiencia en el ramo de belleza? *</label>
-                                            <div className="flex gap-6">
-                                                <label className="flex items-center gap-2 cursor-pointer text-charcoal">
-                                                    <input type="radio" value="yes" checked={formData.hasExperience === 'yes'} onChange={e => setFormData({...formData, hasExperience: e.target.value})} className="accent-gold w-4 h-4" />
+                                            <div className="flex flex-wrap gap-4">
+                                                <label className={`min-h-[44px] px-4 py-2.5 rounded-xl border flex items-center gap-2.5 cursor-pointer text-sm transition-colors ${formData.hasExperience === 'yes' ? 'border-forest bg-forest/5 text-forest font-semibold' : 'border-gray-300 bg-white text-charcoal'}`}>
+                                                    <input type="radio" value="yes" checked={formData.hasExperience === 'yes'} onChange={e => setFormData({...formData, hasExperience: e.target.value})} className="accent-gold w-5 h-5" />
                                                     Sí
                                                 </label>
-                                                <label className="flex items-center gap-2 cursor-pointer text-charcoal">
-                                                    <input type="radio" value="no" checked={formData.hasExperience === 'no'} onChange={e => setFormData({...formData, hasExperience: e.target.value})} className="accent-gold w-4 h-4" />
+                                                <label className={`min-h-[44px] px-4 py-2.5 rounded-xl border flex items-center gap-2.5 cursor-pointer text-sm transition-colors ${formData.hasExperience === 'no' ? 'border-forest bg-forest/5 text-forest font-semibold' : 'border-gray-300 bg-white text-charcoal'}`}>
+                                                    <input type="radio" value="no" checked={formData.hasExperience === 'no'} onChange={e => setFormData({...formData, hasExperience: e.target.value})} className="accent-gold w-5 h-5" />
                                                     No, pero me interesa
                                                 </label>
                                             </div>
@@ -567,7 +632,7 @@ export default function RegistroDistribuidor() {
                                                             type="button"
                                                             aria-pressed={selected}
                                                             onClick={() => handleCheckboxArrayChange('interests', interest)}
-                                                            className={`px-4 py-2 rounded-lg border cursor-pointer text-sm transition-colors ${selected ? 'bg-forest text-white border-forest font-semibold shadow-sm' : 'bg-white text-gray-700 border-gray-300 hover:border-forest'}`}
+                                                            className={`min-h-[44px] px-4 py-2.5 inline-flex items-center justify-center rounded-lg border cursor-pointer text-sm transition-colors ${selected ? 'bg-forest text-white border-forest font-semibold shadow-sm' : 'bg-white text-gray-700 border-gray-300 hover:border-forest'}`}
                                                         >
                                                             {selected ? `✓ ${interest}` : interest}
                                                         </button>
@@ -644,8 +709,9 @@ export default function RegistroDistribuidor() {
                                                                 <img src={URL.createObjectURL(photo)} alt="preview" className="w-full h-full object-cover" />
                                                                 <button
                                                                     type="button"
+                                                                    aria-label={`Eliminar foto ${index + 1}`}
                                                                     onClick={() => removePhoto(index)}
-                                                                    className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                                                                    className="absolute inset-0 min-w-[44px] min-h-[44px] bg-black/50 flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                                                                 >
                                                                     <X className="text-white w-5 h-5" />
                                                                 </button>
@@ -654,6 +720,21 @@ export default function RegistroDistribuidor() {
                                                     </div>
                                                 )}
                                             </div>
+                                        </div>
+
+                                        <div className="mt-5 pt-4 border-t border-blue-200/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                                            <p className="text-xs text-blue-900/80">
+                                                💾 Tus datos capturados se guardan automáticamente en este dispositivo por si necesitas tomar las fotos ahora.
+                                            </p>
+                                            <a
+                                                href={buildWholesaleWhatsAppUrl()}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                onClick={() => trackEvent('wholesale_whatsapp_fallback', 'ecommerce', { step, city: formData.city, state: formData.state })}
+                                                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0 transition-colors"
+                                            >
+                                                💬 ¿Sin fotos a la mano? Iniciar por WhatsApp
+                                            </a>
                                         </div>
                                     </div>
 
@@ -689,13 +770,13 @@ export default function RegistroDistribuidor() {
                             )}
 
                             {/* Acciones de Navegación del Formulario */}
-                            <div className="mt-10 pt-6 border-t border-gray-100 flex justify-between items-center">
+                            <div className="mt-10 pt-6 border-t border-gray-100 flex justify-between items-center gap-3">
                                 {step > 1 ? (
                                     <button
                                         type="button"
                                         onClick={handlePrevStep}
                                         disabled={loading}
-                                        className="btn btn-outline flex items-center gap-2 px-6"
+                                        className="btn btn-outline min-h-[48px] flex items-center gap-2 px-6"
                                     >
                                         <ChevronLeft className="w-5 h-5" /> Atrás
                                     </button>
@@ -707,7 +788,7 @@ export default function RegistroDistribuidor() {
                                     <button
                                         type="button"
                                         onClick={handleNextStep}
-                                        className="btn bg-forest hover:bg-forest-light text-white flex items-center gap-2 px-8"
+                                        className="btn bg-forest hover:bg-forest-light text-white min-h-[48px] flex items-center gap-2 px-8"
                                     >
                                         Siguiente paso <ChevronRight className="w-5 h-5" />
                                     </button>
@@ -715,7 +796,7 @@ export default function RegistroDistribuidor() {
                                     <button
                                         type="submit"
                                         disabled={loading}
-                                        className="btn bg-gold hover:bg-gold-light text-forest font-bold flex items-center gap-2 px-8 py-3 text-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="btn bg-gold hover:bg-gold-light text-forest font-bold min-h-[48px] flex items-center gap-2 px-8 py-3 text-lg disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         {loading ? (
                                             <span className="flex items-center gap-2">
