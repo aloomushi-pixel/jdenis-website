@@ -108,12 +108,12 @@ export default function ProductDetail() {
         setSelectedImageUrl(selectedVariant?.imageUrl || product.image);
     }, [product, selectedVariant?.id, selectedVariant?.imageUrl]);
 
-    // Normalize browser URL to semantic parent slug when accessed via raw ID or legacy variant slug
+    // Normalize browser URL to semantic parent slug when accessed via raw ID or legacy variant slug (preserving UTM query params)
     useEffect(() => {
         if (!product?.slug || typeof window === 'undefined') return;
         const expectedPath = `/producto/${product.slug}`;
         if (window.location.pathname !== expectedPath) {
-            window.history.replaceState(null, '', expectedPath);
+            window.history.replaceState(null, '', `${expectedPath}${window.location.search}`);
         }
     }, [product?.slug]);
 

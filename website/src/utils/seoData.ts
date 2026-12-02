@@ -79,6 +79,15 @@ export const GENERIC_SYNONYM_MAP: Record<string, string[]> = {
     'cepillo para lifting de pestanas': ['cepillo', 'peine', 'herramientas', 'lash lifting', 'separador'],
     'abanicos prearmados': ['abanicos', 'dimensional', 'extensiones', 'volumen', 'pestañas'],
     'gel reestructurante para cejas': ['reestructurante', 'fijador', 'cejas', 'hidratante', 'laminado'],
+    'lamination': ['laminado', 'laminado de cejas', 'planchado', 'cisteamina', 'brow fixative'],
+    'brow lamination': ['laminado', 'laminado de cejas', 'planchado', 'cisteamina', 'brow fixative'],
+    'lamination kit': ['laminado', 'laminado de cejas', 'laminado por 3', 'planchado', 'cisteamina'],
+    'lash lift': ['lash lifting', 'kit lash lifting', 'blue lash lifting', 'cisteamina'],
+    'korean lifting': ['cisteamina sobres', 'lifting coreano', 'protector plano lifting coreano', 'lash lifting'],
+    'lash shampoo': ['espuma', 'shampoo', 'limpiador', 'agua micelar'],
+    'glue': ['adhesivo', 'adhesivos', 'pegamento'],
+    'bonder': ['sellador', 'adhesivo', 'extensiones'],
+    'tweezers': ['pinza', 'pinzas'],
     'mayoreo': ['kit', 'profesional', 'paquete', 'distribuidor', 'salon', 'estudio'],
     'fabricante': ['j. denis', 'profesional', 'kit', 'cisteamina', 'henna', 'pigmentos'],
 };
@@ -216,6 +225,14 @@ export function matchesProductSearch(
 
     // Multi-word direct match (ignoring Spanish stopwords)
     const queryWords = normQuery.split(/\s+/).filter(w => w.length >= 3 && !SEARCH_STOPWORDS.has(w));
+    if (queryWords.length === 1 && queryWords[0] !== normQuery) {
+        const coreWord = queryWords[0];
+        if (haystackName.includes(coreWord)) return { matches: true, score: 92 };
+        if (haystackCategory.includes(coreWord)) return { matches: true, score: 78 };
+        if (haystackDesc.includes(coreWord) || haystackBenefits.includes(coreWord)) {
+            return { matches: true, score: 65 };
+        }
+    }
     if (queryWords.length > 1) {
         const allInNameOrCat = queryWords.every(w => haystackName.includes(w) || haystackCategory.includes(w));
         if (allInNameOrCat) return { matches: true, score: 80 };
@@ -1012,6 +1029,21 @@ export const GSC_PRODUCT_SEO_OVERRIDES: Record<string, ProductGscSeoOverride> = 
     'aguami': {
         metaTitle: 'Agua Micelar Desmaquillante Ojos y Cejas ($75) | J. Denis',
         metaDescription: 'Agua Desmaquillante Micelar J. Denis ($75 MXN): limpia maquillaje, grasa e impurezas en rostro, cejas y pestañas sin frotar. Venta en todo México.',
+        extraFaqs: [],
+    },
+    'laminado-cisteaminaest': {
+        metaTitle: 'Lamination Kit Cisteamina Estabilizada ($1,500) | J. Denis',
+        metaDescription: 'Lamination Kit Profesional con Cisteamina Estabilizada J. Denis ($1,500 MXN). Elevación y curvatura suave desde la raíz sin rigidez. Envíos a México.',
+        extraFaqs: [
+            {
+                question: '¿Qué diferencia al Lamination Kit con Cisteamina Estabilizada J. Denis?',
+                answer: 'Su Paso 1 emplea Cisteamina estabilizada enriquecida con agentes humectantes para flexibilizar y elevar pestañas y cejas incluso finas o sensibles, sin sensación de rigidez posterior.',
+            },
+        ],
+    },
+    'gel-fijador-para-diseno-de-cejas': {
+        metaTitle: 'Gel Fijador Paso 2 Diseño de Cejas ($70 MXN) | J. Denis',
+        metaDescription: 'Gel Fijador Paso 2 para Diseño y Planchado de Cejas J. Denis ($70 MXN). Fija la nueva dirección del vello con acabado natural. Directo de fábrica MX.',
         extraFaqs: [],
     },
 };

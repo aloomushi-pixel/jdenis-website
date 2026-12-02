@@ -1,8 +1,8 @@
 {
-  "commitSha": "1c04046 (1c04046aab6ba2b3198a1c3661221e01ad329764)",
-  "shortSha": "1c04046",
-  "fullSha": "1c04046aab6ba2b3198a1c3661221e01ad329764",
-  "commitMessage": "chore(prompts,v4.2): Day-1 meta-prompt-auditor empirical refinement & Master Prompt v4.2 backup",
-  "builtAt": "2026-12-02T16:11:13.193Z",
+  "commitSha": "7513359 (7513359a923c01d3e40e48fc81dc72144769bb56)",
+  "shortSha": "7513359",
+  "fullSha": "7513359a923c01d3e40e48fc81dc72144769bb56",
+  "commitMessage": "feat(geo,seo,admin): v4.0.13 Korean Lifting ChatGPT SKUs & EmailManager optimization (JDENIS-UX-002)",
+  "builtAt": "2026-12-02T21:10:20.141Z",
   "environment": "production"
 }

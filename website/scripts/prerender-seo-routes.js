@@ -241,6 +241,14 @@ const PRODUCT_OVERRIDES = {
         title: 'Agua Micelar Desmaquillante Ojos y Cejas ($75) | J. Denis',
         description: 'Agua Desmaquillante Micelar J. Denis ($75 MXN): limpia maquillaje, grasa e impurezas en rostro, cejas y pestañas sin frotar. Venta en todo México.',
     },
+    'laminado-cisteaminaest': {
+        title: 'Lamination Kit Cisteamina Estabilizada ($1,500) | J. Denis',
+        description: 'Lamination Kit Profesional con Cisteamina Estabilizada J. Denis ($1,500 MXN). Elevación y curvatura suave desde la raíz sin rigidez. Envíos a México.',
+    },
+    'gel-fijador-para-diseno-de-cejas': {
+        title: 'Gel Fijador Paso 2 Diseño de Cejas ($70 MXN) | J. Denis',
+        description: 'Gel Fijador Paso 2 para Diseño y Planchado de Cejas J. Denis ($70 MXN). Fija la nueva dirección del vello con acabado natural. Directo de fábrica MX.',
+    },
 };
 
 const LEGACY_SLUG_TO_CANONICAL = {

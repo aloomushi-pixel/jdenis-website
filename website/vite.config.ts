@@ -47,8 +47,20 @@ export default defineConfig({
         clientsClaim: true,
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, // 5 MiB
-        navigateFallbackDenylist: [/^\/__version\.json$/, /^\/sitemap\.xml$/, /^\/sitemap-productos\.xml$/, /^\/google-merchant-feed\.xml$/, /^\/robots\.txt$/, /^\/llms\.txt$/],
+        navigateFallback: null,
         runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.mode === 'navigate',
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'jdenis-html-pages-v1',
+              networkTimeoutSeconds: 3,
+              expiration: {
+                maxEntries: 60,
+                maxAgeSeconds: 60 * 60 * 24,
+              },
+            },
+          },
           {
             urlPattern: /\/__version\.json/,
             handler: 'NetworkOnly',
