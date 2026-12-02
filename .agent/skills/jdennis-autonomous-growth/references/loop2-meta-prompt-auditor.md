@@ -1,6 +1,6 @@
 # Loop 2 (Secundario): Meta-Agente Auditor Continuo de Prompts (`meta-prompt-auditor`)
 
-Ejecutado en cadencia de periodo largo (`CRON_TZ=America/Mexico_City 30 20 1,6,11,16,21,26 * *` — cada 5 días a las `20:30` hrs CDMX) con **`Gemini 4 Carbon (High)`**.
+Ejecutado en cadencia de periodo largo (`CRON_TZ=America/Mexico_City 45 20 1,6,11,16,21,26 * *` — días `1, 6, 11, 16, 21 y 26` a las `20:45` hrs CDMX) con **`Gemini 4 Carbon (High)`**.
 
 ## Protocolo Recursivo de Doble Nivel (Pilar 7)
 
