@@ -190,8 +190,8 @@ const PRODUCT_OVERRIDES = {
         description: 'Activador de Henna orgánico J. Denis para cejas ($100 MXN). Duplica la fijación e intensidad de Brow Henna y pigmentos en piel y vello.',
     },
     'after-care': {
-        title: 'After Care J. Denis Post Lash Lifting ($500) | Oficial',
-        description: 'Tratamiento After Care J. Denis ($500 MXN) para cuidado post Lash Lifting y Laminado de Cejas. Hidrata, sella la cutícula y prolonga el efecto.',
+        title: 'Aftercare / After Care Post Lifting ($500) | J. Denis',
+        description: 'Aftercare (After Care) J. Denis ($500 MXN) para cejas y pestañas post Lash Lifting y Laminado. Hidrata, sella la cutícula y prolonga el efecto MX.',
     },
     'curva-l-0-10-combo': {
         title: 'Extensiones Pestañas Curva L y LC ($350) | J. Denis',
@@ -258,6 +258,9 @@ const LEGACY_SLUG_TO_CANONICAL = {
     'activador-henna': 'activador-de-henna',
     'kit-brow-henna': 'brow-henna1',
     'brow-henna': 'brow-henna1',
+    'henna-brow': 'brow-henna1',
+    'hennabrow': 'brow-henna1',
+    'aftercare': 'after-care',
     'kit-lash-lifting': 'lash-lifting',
     'kit-lash-lifting-profesional': 'lash-lifting',
     'agua-micelar': 'aguami',

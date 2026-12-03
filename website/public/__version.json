@@ -1,8 +1,8 @@
 {
-  "commitSha": "7513359 (7513359a923c01d3e40e48fc81dc72144769bb56)",
-  "shortSha": "7513359",
-  "fullSha": "7513359a923c01d3e40e48fc81dc72144769bb56",
-  "commitMessage": "feat(geo,seo,admin): v4.0.13 Korean Lifting ChatGPT SKUs & EmailManager optimization (JDENIS-UX-002)",
-  "builtAt": "2026-12-02T21:10:20.141Z",
+  "commitSha": "f9acb31 (f9acb31450fb494d017d776042703b60d2332ddc)",
+  "shortSha": "f9acb31",
+  "fullSha": "f9acb31450fb494d017d776042703b60d2332ddc",
+  "commitMessage": "feat(search,pwa,seo): v4.0.14 Spanglish search (Lamination kit), SW NetworkFirst HTML & SKU SEO overrides",
+  "builtAt": "2026-12-03T16:09:43.275Z",
   "environment": "production"
 }

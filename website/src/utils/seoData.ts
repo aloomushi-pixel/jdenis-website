@@ -88,6 +88,16 @@ export const GENERIC_SYNONYM_MAP: Record<string, string[]> = {
     'glue': ['adhesivo', 'adhesivos', 'pegamento'],
     'bonder': ['sellador', 'adhesivo', 'extensiones'],
     'tweezers': ['pinza', 'pinzas'],
+    'hennabrow': ['brow henna', 'henna directa', 'henna', 'pigmentos'],
+    'hennabrows': ['brow henna', 'henna directa', 'henna', 'pigmentos'],
+    'hennabros': ['brow henna', 'henna directa', 'henna', 'pigmentos'],
+    'hennabro': ['brow henna', 'henna directa', 'henna', 'pigmentos'],
+    'hennabr': ['brow henna', 'henna directa', 'henna', 'pigmentos'],
+    'henna brow': ['brow henna', 'henna directa', 'henna', 'pigmentos'],
+    'browhenna': ['brow henna', 'henna directa', 'henna', 'pigmentos'],
+    'aftercare': ['after care', 'reestructurante', 'botox', 'mascara acondicionadora'],
+    'lashlifting': ['lash lifting', 'kit lash lifting', 'blue lash lifting', 'cisteamina'],
+    'browlamination': ['laminado', 'laminado de cejas', 'planchado', 'cisteamina'],
     'mayoreo': ['kit', 'profesional', 'paquete', 'distribuidor', 'salon', 'estudio'],
     'fabricante': ['j. denis', 'profesional', 'kit', 'cisteamina', 'henna', 'pigmentos'],
 };
@@ -155,6 +165,11 @@ const QWERTY_DIGIT_TO_LETTER: Record<string, string> = {
     '6': 'y', '7': 'u', '8': 'i', '9': 'o', '0': 'p',
 };
 
+const COMPOUND_SEARCH_ROOTS = [
+    'henna', 'brow', 'lash', 'lifting', 'laminado', 'lamination',
+    'after', 'micelar', 'pigmento', 'adhesivo', 'botox', 'micro',
+];
+
 export function expandSearchTerms(rawQuery: string): string[] {
     const normalized = normalizeSearchText(rawQuery);
     if (!normalized) return [];
@@ -176,6 +191,23 @@ export function expandSearchTerms(rawQuery: string): string[] {
         // Prefix stem fallback for 6+ char words so trailing-char typos still match
         if (w.length >= 6) {
             expanded.add(w.slice(0, -1));
+        }
+        // Split fused mobile/hashtag compound words without spaces (e.g. "hennabros", "hennabrow", "aftercare", "lashlifting")
+        if (w.length >= 6) {
+            for (const root of COMPOUND_SEARCH_ROOTS) {
+                if (w.startsWith(root) && w.length >= root.length + 2) {
+                    const tail = w.slice(root.length);
+                    expanded.add(root);
+                    if (tail.length >= 3 && !SEARCH_STOPWORDS.has(tail)) {
+                        expanded.add(tail);
+                    }
+                    if (root === 'henna' && tail.startsWith('br')) expanded.add('brow henna');
+                    if (root === 'brow' && tail.startsWith('hen')) expanded.add('brow henna');
+                    if (root === 'after' && tail.startsWith('car')) expanded.add('after care');
+                    if (root === 'lash' && tail.startsWith('lift')) expanded.add('lash lifting');
+                    if (root === 'brow' && tail.startsWith('lam')) expanded.add('laminado de cejas');
+                }
+            }
         }
     }
 
@@ -218,6 +250,11 @@ export function matchesProductSearch(
 
     // Direct match gets highest priority
     if (haystackName.includes(normQuery)) return { matches: true, score: 100 };
+    const compactQuery = normQuery.replace(/\s+/g, '');
+    const compactName = haystackName.replace(/\s+/g, '');
+    if (compactQuery.length >= 5 && compactName.includes(compactQuery)) {
+        return { matches: true, score: 96 };
+    }
     if (haystackCategory.includes(normQuery)) return { matches: true, score: 85 };
     if (haystackDesc.includes(normQuery) || haystackBenefits.includes(normQuery)) {
         return { matches: true, score: 70 };
@@ -818,12 +855,12 @@ export const GSC_PRODUCT_SEO_OVERRIDES: Record<string, ProductGscSeoOverride> = 
         ],
     },
     'after-care': {
-        metaTitle: 'After Care J. Denis Post Lash Lifting ($500) | Oficial',
-        metaDescription: 'Tratamiento After Care J. Denis ($500 MXN) para cuidado post Lash Lifting y Laminado de Cejas. Hidrata, sella la cutícula y prolonga el efecto.',
+        metaTitle: 'Aftercare / After Care Post Lifting ($500) | J. Denis',
+        metaDescription: 'Aftercare (After Care) J. Denis ($500 MXN) para cejas y pestañas post Lash Lifting y Laminado. Hidrata, sella la cutícula y prolonga el efecto MX.',
         extraFaqs: [
             {
-                question: '¿Cómo se aplica After Care J. Denis después del Lash Lifting o Laminado?',
-                answer: 'Se aplica al finalizar el servicio en cabina y diariamente en casa sobre pestañas o cejas limpias para nutrir, sellar la cutícula y prolongar el levantamiento.',
+                question: '¿Para qué sirve y cómo se aplica el Aftercare (After Care) J. Denis?',
+                answer: 'El tratamiento Aftercare / After Care J. Denis se aplica al finalizar el Lash Lifting o Laminado en cabina y diariamente en casa sobre pestañas o cejas limpias para hidratar, sellar la cutícula y prolongar el levantamiento.',
             },
         ],
     },
@@ -1059,6 +1096,9 @@ export const LEGACY_PRODUCT_SLUG_ALIASES: Record<string, string> = {
     'activador-henna': 'activador-de-henna',
     'kit-brow-henna': 'brow-henna1',
     'brow-henna': 'brow-henna1',
+    'henna-brow': 'brow-henna1',
+    'hennabrow': 'brow-henna1',
+    'aftercare': 'after-care',
     'kit-lash-lifting': 'lash-lifting',
     'kit-lash-lifting-profesional': 'lash-lifting',
     'agua-micelar': 'aguami',
