@@ -35,9 +35,11 @@ function lazyWithRetry<T extends ComponentType<any>>(
           if (!window.sessionStorage?.getItem(key)) {
             window.sessionStorage?.setItem(key, '1');
             window.location.reload();
+            return await new Promise<never>(() => {});
           }
         } catch {
           window.location.reload();
+          return await new Promise<never>(() => {});
         }
       }
       throw err;

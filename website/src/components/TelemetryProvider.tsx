@@ -33,6 +33,15 @@ export default function TelemetryProvider() {
         const handleError = (ev: ErrorEvent) => {
             const msg = String(ev.message || 'Unknown JS Error').slice(0, 180);
             if (/ResizeObserver loop|Script error\.?$/i.test(msg)) return;
+            if (/Failed to fetch dynamically imported module|Importing a module script failed|ChunkLoadError/i.test(msg)) {
+                try {
+                    if (window.sessionStorage?.getItem(`jdenis_chunk_reload_${window.location.pathname}`) === '1') {
+                        return;
+                    }
+                } catch {
+                    return;
+                }
+            }
             if (reportedJsErrorsRef.current.has(msg) || reportedJsErrorsRef.current.size >= 8) return;
             reportedJsErrorsRef.current.add(msg);
             trackEvent({

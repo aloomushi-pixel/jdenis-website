@@ -260,25 +260,34 @@ export function matchesProductSearch(
         return { matches: true, score: 70 };
     }
 
-    // Multi-word direct match (ignoring Spanish stopwords)
+    // Multi-word direct match (ignoring Spanish stopwords; 3-char tokens like "pro" match whole words so "producto"/"profesional" don't pollute)
+    const tokenMatchesText = (text: string, token: string): boolean => {
+        if (token.length <= 3) {
+            const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            return new RegExp(`(?:^|\\s|[^a-z0-9])${escaped}(?:$|\\s|[^a-z0-9])`).test(text);
+        }
+        return text.includes(token);
+    };
     const queryWords = normQuery.split(/\s+/).filter(w => w.length >= 3 && !SEARCH_STOPWORDS.has(w));
     if (queryWords.length === 1 && queryWords[0] !== normQuery) {
         const coreWord = queryWords[0];
-        if (haystackName.includes(coreWord)) return { matches: true, score: 92 };
-        if (haystackCategory.includes(coreWord)) return { matches: true, score: 78 };
-        if (haystackDesc.includes(coreWord) || haystackBenefits.includes(coreWord)) {
+        if (tokenMatchesText(haystackName, coreWord)) return { matches: true, score: 92 };
+        if (tokenMatchesText(haystackCategory, coreWord)) return { matches: true, score: 78 };
+        if (tokenMatchesText(haystackDesc, coreWord) || tokenMatchesText(haystackBenefits, coreWord)) {
             return { matches: true, score: 65 };
         }
     }
     if (queryWords.length > 1) {
-        const allInNameOrCat = queryWords.every(w => haystackName.includes(w) || haystackCategory.includes(w));
+        const allInNameOrCat = queryWords.every(w => tokenMatchesText(haystackName, w) || tokenMatchesText(haystackCategory, w));
         if (allInNameOrCat) return { matches: true, score: 80 };
         const allMatch = queryWords.every(
-            w => haystackName.includes(w) || haystackCategory.includes(w) || haystackDesc.includes(w)
+            w => tokenMatchesText(haystackName, w) || tokenMatchesText(haystackCategory, w) || tokenMatchesText(haystackDesc, w)
         );
         if (allMatch) return { matches: true, score: 65 };
-        // If multi-word has primary noun in name (e.g. "pinza" in "pinza para depilar"), prioritize name hit over unrelated desc hits
-        const anyInName = queryWords.some(w => haystackName.includes(w));
+        // Prefer specific (>=4 char or whole-word 3-char) match in product name over unrelated desc hits
+        const specificWords = queryWords.filter(w => !BROAD_SYNONYM_HYPERNYMS.has(w));
+        const wordsForNameCheck = specificWords.length > 0 ? specificWords : queryWords;
+        const anyInName = wordsForNameCheck.some(w => tokenMatchesText(haystackName, w));
         if (anyInName) return { matches: true, score: 55 };
     }
 
@@ -755,12 +764,12 @@ export const GSC_PRODUCT_SEO_OVERRIDES: Record<string, ProductGscSeoOverride> = 
         ],
     },
     'cinta-adhesiva-nichiban-colores-9i6zq': {
-        metaTitle: 'Cinta Nichiban Hipoalergénica Pestañas ($65) | J. Denis',
-        metaDescription: 'Cinta Adhesiva Nichiban 4mm hipoalergénica ($65 MXN) para aislamiento en extensiones de pestañas y lash lifting. Retiro suave. Envío México.',
+        metaTitle: 'Cinta Nichiban Pestañas 5 Cintas 4mm ($65) | J. Denis',
+        metaDescription: 'Paquete de 5 Cintas Adhesivas Nichiban 4mm hipoalergénicas J. Denis ($65 MXN) para aislamiento en Lash Lifting y extensiones de pestañas. Envío MX.',
         extraFaqs: [
             {
-                question: '¿Por qué las lashistas eligen la Cinta Adhesiva Nichiban 4mm?',
-                answer: 'Su adhesivo de grado médico hipoalergénico sujeta párpados y pestañas inferiores con precisión sin irritar la piel ni dejar residuos al retirar.',
+                question: '¿Cuántos rollos incluye el paquete de Cinta Adhesiva Nichiban 4mm J. Denis?',
+                answer: 'El paquete por $65 MXN incluye 5 cintas de 4 mm con adhesivo hipoalergénico para sujetar párpados y aislar pestañas en Lash Lifting y extensiones sin irritar la piel.',
             },
         ],
     },
@@ -1083,6 +1092,16 @@ export const GSC_PRODUCT_SEO_OVERRIDES: Record<string, ProductGscSeoOverride> = 
         metaDescription: 'Gel Fijador Paso 2 para Diseño y Planchado de Cejas J. Denis ($70 MXN). Fija la nueva dirección del vello con acabado natural. Directo de fábrica MX.',
         extraFaqs: [],
     },
+    'brow-fixative-gel-8nvbz': {
+        metaTitle: 'Brow Fixative Gel y Jabón de Cejas ($70 MXN) | J. Denis',
+        metaDescription: 'Brow Fixative J. Denis ($70 MXN): fijador orgánico en Gel con cepillo o Brow Soap para cejas orgánicas con volumen y fijación duradera en México.',
+        extraFaqs: [
+            {
+                question: '¿En qué presentaciones viene el Brow Fixative J. Denis?',
+                answer: 'Está disponible en Gel Fijador con cepillo y en Jabón para Cejas (Brow Soap) por $70 MXN, ideal para diseñar cejas orgánicas con volumen sin irritar la piel.',
+            },
+        ],
+    },
 };
 
 /**
@@ -1099,6 +1118,8 @@ export const LEGACY_PRODUCT_SLUG_ALIASES: Record<string, string> = {
     'henna-brow': 'brow-henna1',
     'hennabrow': 'brow-henna1',
     'aftercare': 'after-care',
+    'cinta-nichiban': 'cinta-adhesiva-nichiban-colores-9i6zq',
+    'cinta-adhesiva-nichiban': 'cinta-adhesiva-nichiban-colores-9i6zq',
     'kit-lash-lifting': 'lash-lifting',
     'kit-lash-lifting-profesional': 'lash-lifting',
     'agua-micelar': 'aguami',

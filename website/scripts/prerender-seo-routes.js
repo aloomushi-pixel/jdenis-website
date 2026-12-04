@@ -90,8 +90,8 @@ const PRODUCT_OVERRIDES = {
         description: 'Kit Laminado y Planchado de Cejas J. Denis con Cisteamina ($200 MXN, 30 aplic.). Alinea cejas rebeldes sin maltratar. Menudeo y mayoreo MX.',
     },
     'cinta-adhesiva-nichiban-colores-9i6zq': {
-        title: 'Cinta Nichiban Hipoalergénica Pestañas ($65) | J. Denis',
-        description: 'Cinta Adhesiva Nichiban 4mm hipoalergénica ($65 MXN) para aislamiento en extensiones de pestañas y lash lifting. Retiro suave. Envío México.',
+        title: 'Cinta Nichiban Pestañas 5 Cintas 4mm ($65) | J. Denis',
+        description: 'Paquete de 5 Cintas Adhesivas Nichiban 4mm hipoalergénicas J. Denis ($65 MXN) para aislamiento en Lash Lifting y extensiones de pestañas. Envío MX.',
     },
     'gel-reestructurante-para-diseno-de-cejas': {
         title: 'Gel Reestructurante y Fijador de Cejas ($60) | J. Denis',
@@ -249,6 +249,10 @@ const PRODUCT_OVERRIDES = {
         title: 'Gel Fijador Paso 2 Diseño de Cejas ($70 MXN) | J. Denis',
         description: 'Gel Fijador Paso 2 para Diseño y Planchado de Cejas J. Denis ($70 MXN). Fija la nueva dirección del vello con acabado natural. Directo de fábrica MX.',
     },
+    'brow-fixative-gel-8nvbz': {
+        title: 'Brow Fixative Gel y Jabón de Cejas ($70 MXN) | J. Denis',
+        description: 'Brow Fixative J. Denis ($70 MXN): fijador orgánico en Gel con cepillo o Brow Soap para cejas orgánicas con volumen y fijación duradera en México.',
+    },
 };
 
 const LEGACY_SLUG_TO_CANONICAL = {
@@ -261,6 +265,8 @@ const LEGACY_SLUG_TO_CANONICAL = {
     'henna-brow': 'brow-henna1',
     'hennabrow': 'brow-henna1',
     'aftercare': 'after-care',
+    'cinta-nichiban': 'cinta-adhesiva-nichiban-colores-9i6zq',
+    'cinta-adhesiva-nichiban': 'cinta-adhesiva-nichiban-colores-9i6zq',
     'kit-lash-lifting': 'lash-lifting',
     'kit-lash-lifting-profesional': 'lash-lifting',
     'agua-micelar': 'aguami',

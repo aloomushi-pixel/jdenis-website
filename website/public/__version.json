@@ -1,8 +1,8 @@
 {
-  "commitSha": "f9acb31 (f9acb31450fb494d017d776042703b60d2332ddc)",
-  "shortSha": "f9acb31",
-  "fullSha": "f9acb31450fb494d017d776042703b60d2332ddc",
-  "commitMessage": "feat(search,pwa,seo): v4.0.14 Spanglish search (Lamination kit), SW NetworkFirst HTML & SKU SEO overrides",
-  "builtAt": "2026-12-03T16:09:43.275Z",
+  "commitSha": "d3057d4 (d3057d4d0749d8ac4065058d50586ca4b4377959)",
+  "shortSha": "d3057d4",
+  "fullSha": "d3057d4d0749d8ac4065058d50586ca4b4377959",
+  "commitMessage": "feat(search,seo): v4.0.15 compound-word search splitter (Hennabros/Aftercare) & Aftercare Pos 5.5 CTR",
+  "builtAt": "2026-12-04T16:10:36.084Z",
   "environment": "production"
 }
